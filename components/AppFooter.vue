@@ -114,6 +114,13 @@
           rel="noopener noreferrer"
           >Tidy Towns</a
         >
+        <a
+          href="https://lennonbusservices.ie/"
+          class="text-sm text-gray-400"
+          target="_blank"
+          rel="noopener noreferrer"
+          >Lennon Bus Services</a
+        >
       </div>
     </div>
 
