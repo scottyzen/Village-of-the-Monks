@@ -58,13 +58,13 @@
           rel="noopener noreferrer"
           >Brandon Hill Cross Committee</a
         >
-        <a
+        <!-- <a
           href="https://www.facebook.com/franciesbar/"
           class="text-sm text-gray-400"
           target="_blank"
           rel="noopener noreferrer"
           >Cosy Inn</a
-        >
+        > -->
         <a
           href="https://www.facebook.com/Graiguenamanagh-GAA-Club-500349973410896"
           class="text-sm text-gray-400"
@@ -79,13 +79,13 @@
           rel="noopener noreferrer"
           >Highview Athletic F.C.</a
         >
-        <a
+        <!-- <a
           href="https://www.facebook.com/Love-Graig-1314414091927931/"
           class="text-sm text-gray-400"
           target="_blank"
           rel="noopener noreferrer"
           >Love Graig</a
-        >
+        > -->
         <a
           href="https://www.facebook.com/pages/Mick-Doyles-Pub/776116279118114"
           class="text-sm text-gray-400"
