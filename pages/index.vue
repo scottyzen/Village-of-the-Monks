@@ -20,6 +20,22 @@
               Start at the abbey, follow the towpath along the Barrow, or head
               up Brandon Hill for a view over the valley.
             </p>
+            <nav
+              aria-label="Explore Graiguenamanagh"
+              class="explore-links mt-6 rounded-sm p-5 text-yellow-900 shadow-lg"
+            >
+              <ul>
+                <li>
+                  <a href="#sights" class="block py-2 font-semibold underline">Visit Graig</a>
+                </li>
+                <li>
+                  <a href="/brandonhill/#trail-details" class="block py-2 font-semibold underline">Walks</a>
+                </li>
+                <li>
+                  <NuxtLink to="/duiskeabbey" class="block py-2 font-semibold underline">Local history</NuxtLink>
+                </li>
+              </ul>
+            </nav>
           </div>
           <div
             class="w-full mt-8 transition-all duration-150 mobile-dont-move md:w-9/20 md:-mt-32 ease"
@@ -35,29 +51,8 @@
           </div>
         </div>
         <div
-          class="flex flex-col flex-wrap justify-between md:flex-row md:mt-16"
+          class="flex justify-end md:mt-16"
         >
-          <div
-            class="w-full mt-8 transition-all duration-150 mobile-dont-move md:mt-0 md:w-5/12 ease"
-            :style="{ transform: `translate3D(0, ${scrollPos * 0.05}px, 0)` }"
-          >
-            <nav
-              aria-label="Explore Graiguenamanagh"
-              class="explore-links rounded-sm p-5 text-yellow-900 shadow-lg"
-            >
-              <ul>
-                <li>
-                  <a href="#sights" class="block py-2 font-semibold underline">Visit Graig</a>
-                </li>
-                <li>
-                  <a href="/brandonhill/#trail-details" class="block py-2 font-semibold underline">Walks</a>
-                </li>
-                <li>
-                  <NuxtLink to="/duiskeabbey" class="block py-2 font-semibold underline">Local history</NuxtLink>
-                </li>
-              </ul>
-            </nav>
-          </div>
           <div class="w-full mt-8 tracking-tight text-gray-600 md:w-9/20">
             <p>
               Graig grew from a monastic settlement into a market town. The
