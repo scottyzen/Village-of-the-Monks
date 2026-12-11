@@ -10,7 +10,7 @@ export default [
     title: 'Where to stay',
     kicker: 'Stay by the Barrow',
     summary: 'Guesthouses, self-catering stays and places to stop for the night in and around Graig.',
-    art: 'river',
+    linkLabel: 'View all places to stay',
     entries: accommodation,
   },
   {
@@ -18,7 +18,7 @@ export default [
     title: 'Where to eat',
     kicker: 'Eat and take your time',
     summary: 'Cafés, coffee stops, takeaways and places to settle in for a meal.',
-    art: 'duiske',
+    linkLabel: 'View all places to eat',
     entries: food,
   },
   {
@@ -26,7 +26,7 @@ export default [
     title: 'Where to drink',
     kicker: 'A pint in Graig',
     summary: 'Pubs on both sides of the river, from the main street to Tinnahinch.',
-    art: 'castle',
+    linkLabel: 'View all pubs',
     entries: drink,
   },
   {
@@ -34,7 +34,7 @@ export default [
     title: 'What to do',
     kicker: 'Make a day of it',
     summary: 'Walks, water, craft and local experiences around Graig and Tinnahinch.',
-    art: 'brandon',
+    linkLabel: 'View all things to do',
     entries: activities,
   },
   {
@@ -42,7 +42,7 @@ export default [
     title: 'Nearby',
     kicker: 'A little further out',
     summary: 'Good reasons to follow the river or take the road beyond town.',
-    art: 'green-river',
+    linkLabel: 'Explore nearby',
     entries: nearby,
   },
 ];

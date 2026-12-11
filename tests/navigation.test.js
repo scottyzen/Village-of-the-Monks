@@ -21,6 +21,24 @@ assert.ok(stories.includes('href="/thedesertedvillage"'));
 assert.ok(stories.includes('href="/ioncewaslostnowimfound"'));
 assert.ok(readPage("explore").includes('href="/pegwashingtonslane"'));
 
+const visit = readPage("visit");
+for (const [id, title] of [
+  ["stay", "Where to stay"],
+  ["eat", "Where to eat"],
+  ["drink", "Where to drink"],
+  ["do", "What to do"],
+  ["nearby", "Nearby"],
+]) {
+  const section = visit.match(new RegExp(`<section id="${id}"[\\s\\S]*?</section>`));
+  assert.ok(section, `Missing ${id} preview`);
+  assert.strictEqual((section[0].match(/<li\b/g) || []).length, 3, `${id} preview should contain three cards`);
+  assert.ok(section[0].includes(`href="/visit/${id}"`));
+  const directory = readPage(`visit/${id}`);
+  assert.ok(directory.includes("Back to Visit Graig"));
+  assert.ok(directory.includes(title));
+  assert.ok(directory.includes('class="visit-directory-list"'));
+}
+
 const lane = readPage("pegwashingtonslane");
 assert.ok(lane.includes("Peg Washington"));
 assert.ok(lane.includes("David Burtchaell"));

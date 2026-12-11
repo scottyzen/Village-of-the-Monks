@@ -1,30 +1,32 @@
 <template>
-  <article class="visit-category" :class="['visit-category--' + section.art, { 'visit-category--right': index % 2 }]">
-    <div class="visit-category-art" aria-hidden="true"></div>
-    <div class="visit-category-paper">
-      <h2 class="title">
-        <small>{{ section.kicker }}</small>
-        {{ section.title }}
-      </h2>
-      <p class="visit-category-summary">{{ section.summary }}</p>
-      <ul class="visit-category-entries">
-        <li v-for="entry in section.entries.slice(0, 3)" :key="entry.name">
-          <a v-if="entry.url" :href="entry.url">{{ entry.name }}</a>
-          <span v-else>{{ entry.name }}</span>
-          <p>{{ entry.detail }}</p>
-        </li>
-      </ul>
-      <NuxtLink class="visit-category-link" :to="'/visit/' + section.id">
-        View all {{ section.title.toLowerCase() }}
-      </NuxtLink>
-    </div>
-  </article>
+  <section :id="section.id" class="visit-category" :aria-labelledby="section.id + '-title'">
+    <h2 :id="section.id + '-title'" class="title">
+      <small>{{ section.kicker }}</small>
+      {{ section.title }}
+    </h2>
+    <p class="visit-category-summary">{{ section.summary }}</p>
+    <ul class="visit-category-entries">
+      <li v-for="entry in section.entries.slice(0, 3)" :key="entry.name">
+        <a v-if="entry.url" :href="entry.url">{{ entry.name }}</a>
+        <span v-else>{{ entry.name }}</span>
+        <p>{{ entry.detail }}</p>
+        <p v-if="entry.contactLinks" class="visit-category-contacts">
+          <template v-for="(link, index) in entry.contactLinks">
+            <span v-if="index" :key="link.url + '-separator'" aria-hidden="true"> · </span>
+            <a :key="link.url" :href="link.url">{{ link.label }}</a>
+          </template>
+        </p>
+      </li>
+    </ul>
+    <NuxtLink class="visit-category-link" :to="'/visit/' + section.id">
+      {{ section.linkLabel }}
+    </NuxtLink>
+  </section>
 </template>
 
 <script>
 export default {
   props: {
-    index: { type: Number, required: true },
     section: { type: Object, required: true },
   },
 };
@@ -32,80 +34,42 @@ export default {
 
 <style scoped>
 .visit-category {
-  align-items: center;
-  display: flex;
-  min-height: 30rem;
+  border-top: 1px solid rgba(107, 114, 128, 0.25);
   padding: 3rem 0;
-  position: relative;
-}
-
-.visit-category-art {
-  background-position: left center;
-  background-repeat: no-repeat;
-  background-size: contain;
-  inset: 0 42% 0 -12%;
-  position: absolute;
-}
-
-.visit-category--right .visit-category-art {
-  background-position: right center;
-  inset: 0 -12% 0 42%;
-}
-
-.visit-category--river .visit-category-art {
-  background-image: url('https://res.cloudinary.com/odriscolls/image/upload/q_auto,f_auto/v1584304565/river-splash_x2.png');
-}
-
-.visit-category--duiske .visit-category-art {
-  background-image: url('https://res.cloudinary.com/odriscolls/image/upload/q_auto,f_auto/v1584304550/duiske-splash_x2.png');
-}
-
-.visit-category--castle .visit-category-art {
-  background-image: url('https://res.cloudinary.com/odriscolls/image/upload/q_auto,f_auto/v1584304568/tinnahinch-castle-splash_x2.png');
-}
-
-.visit-category--brandon .visit-category-art {
-  background-image: url('https://res.cloudinary.com/odriscolls/image/upload/q_auto,f_auto/v1584304562/brandon-splash_x2.png');
-}
-
-.visit-category--green-river .visit-category-art {
-  background-image: url('https://res.cloudinary.com/odriscolls/image/upload/q_auto,f_auto/v1584304557/green-river_x2.png');
-}
-
-.visit-category-paper {
-  background: rgba(255, 255, 255, 0.94);
-  box-shadow: 0 8px 18px rgba(53, 76, 95, 0.13);
-  margin-left: auto;
-  padding: 2rem;
-  position: relative;
+  scroll-margin-top: 2rem;
   text-align: center;
-  width: min(100%, 32rem);
-}
-
-.visit-category--right .visit-category-paper {
-  margin-left: 0;
 }
 
 .visit-category-summary {
   color: #4b5563;
-  line-height: 1.55;
-  margin-top: 1rem;
+  line-height: 1.6;
+  margin: 1rem auto 0;
+  max-width: 38rem;
 }
 
 .visit-category-entries {
-  margin-top: 1.5rem;
+  display: grid;
+  gap: 1rem;
+  margin-top: 2rem;
   text-align: left;
 }
 
 .visit-category-entries li {
-  border-top: 1px solid rgba(107, 114, 128, 0.25);
-  padding: 0.8rem 0;
+  background: rgba(255, 255, 255, 0.92);
+  border: 1px solid rgba(53, 76, 95, 0.16);
+  border-top: 3px solid #7db070;
+  box-shadow: 0 4px 12px rgba(53, 76, 95, 0.06);
+  min-width: 0;
+  padding: 1.5rem;
 }
 
 .visit-category-entries a,
 .visit-category-entries span {
   color: #354c5f;
   font-weight: 600;
+}
+
+.visit-category-entries a {
   text-decoration: underline;
   text-decoration-color: rgba(125, 176, 112, 0.8);
   text-decoration-thickness: 2px;
@@ -116,16 +80,27 @@ export default {
   color: #4b5563;
   font-size: 0.9rem;
   line-height: 1.45;
-  margin-top: 0.2rem;
+  margin-top: 0.5rem;
+}
+
+.visit-category-entries .visit-category-contacts {
+  font-size: 0.8rem;
+  line-height: 1.8;
+  margin-top: 0.8rem;
+}
+
+.visit-category-contacts a {
+  font-weight: 400;
 }
 
 .visit-category-link {
   background: #facc15;
   color: #713f12;
-  display: block;
+  display: inline-block;
   font-family: "festivo";
-  margin-top: 1rem;
-  padding: 0.55rem 0.8rem;
+  margin-top: 2rem;
+  min-width: 14rem;
+  padding: 0.75rem 1.5rem;
 }
 
 .visit-category-link:hover,
@@ -133,24 +108,9 @@ export default {
   background: #eab308;
 }
 
-@media (max-width: 767px) {
-  .visit-category,
-  .visit-category--right {
-    padding-top: 13rem;
-  }
-
-  .visit-category-art,
-  .visit-category--right .visit-category-art {
-    background-position: center top;
-    inset: 0 -1rem auto;
-    height: 16rem;
-  }
-
-  .visit-category-paper,
-  .visit-category--right .visit-category-paper {
-    margin: 0;
-    padding: 1.5rem;
-    width: 100%;
+@media (min-width: 768px) {
+  .visit-category-entries {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
   }
 }
 </style>

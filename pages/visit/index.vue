@@ -20,9 +20,8 @@
 
         <div class="visit-categories">
           <visit-category-card
-            v-for="(section, index) in sections"
+            v-for="section in sections"
             :key="section.id"
-            :index="index"
             :section="section"
           />
         </div>
