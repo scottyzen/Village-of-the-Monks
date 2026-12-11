@@ -14,12 +14,10 @@
 
       <!-- Desktop Menu -->
       <nav
-        class="hidden font-medium leading-tight tracking-tight text-gray-900 md:flex"
+        aria-label="Main navigation"
+        class="desktop-navigation hidden font-medium leading-tight tracking-tight text-gray-900 md:flex"
       >
-        <NuxtLink to="/brandonhill">Brandon Hill</NuxtLink>
-        <NuxtLink to="/duiskeabbey">Duiske Abbey</NuxtLink>
-        <NuxtLink to="/tinnahinchcastle">Tinnahinch Castle</NuxtLink>
-        <NuxtLink to="/riverbarrow">River Barrow</NuxtLink>
+        <NuxtLink to="/explore" class="whitespace-nowrap">Explore Graig</NuxtLink>
         <NuxtLink to="/ask-graig" class="whitespace-nowrap">Ask Graig</NuxtLink>
       </nav>
 
@@ -58,12 +56,7 @@
             </button>
             <div @click="mobileMenuIsOpen = false" class="flex flex-col">
               <NuxtLink class="p-2" to="/">Home</NuxtLink>
-              <NuxtLink class="p-2" to="/brandonhill">Brandon Hill</NuxtLink>
-              <NuxtLink class="p-2" to="/duiskeabbey">Duiske Abbey</NuxtLink>
-              <NuxtLink class="p-2" to="/tinnahinchcastle"
-                >Tinnahinch Castle</NuxtLink
-              >
-              <NuxtLink class="p-2" to="/riverbarrow">River Barrow</NuxtLink>
+              <NuxtLink class="p-2" to="/explore">Explore Graig</NuxtLink>
               <NuxtLink class="p-2" to="/ask-graig">Ask Graig</NuxtLink>
             </div>
           </div>
@@ -99,12 +92,11 @@ export default {
     text-shadow: 0 1px 5px rgba(0, 0, 0, 0.25);
   }
 }
-nav {
+.desktop-navigation {
   background: url("https://res.cloudinary.com/odriscolls/image/upload/q_auto,f_auto/v1584304562/nav-bg.png");
   background-size: 100% 100%;
-  padding: 10px 0 12px 56px;
-  min-width: 600px;
-  justify-content: space-evenly;
+  padding: 10px 26px 12px 52px;
+  gap: 28px;
   font-size: 16px;
 }
 
