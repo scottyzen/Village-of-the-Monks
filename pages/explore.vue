@@ -16,6 +16,9 @@
           Start in the town at Duiske Abbey, cross the Barrow to Tinnahinch,
           or head out along the towpath and up Brandon Hill.
         </p>
+        <p class="mt-4 text-center text-gray-600">
+          Here for the day or the weekend? <NuxtLink class="underline" to="/visit">Plan your visit</NuxtLink>.
+        </p>
 
         <div class="mt-8 grid gap-6 md:grid-cols-2 md:gap-8">
           <section class="border-t border-gray-300 pt-4">
