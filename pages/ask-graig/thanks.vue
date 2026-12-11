@@ -1,0 +1,20 @@
+<template>
+  <main class="container pt-32">
+    <div class="mx-auto max-w-xl">
+      <h1 class="title">Thanks for writing in</h1>
+      <p class="mt-4">If you left an email address, we may be in touch to follow up.</p>
+      <NuxtLink to="/ask-graig" class="mt-6 inline-block underline">Back to Ask Graig</NuxtLink>
+    </div>
+  </main>
+</template>
+
+<script>
+export default {
+  head() {
+    return {
+      title: 'Thanks | Village of the Monks',
+      meta: [{ hid: 'robots', name: 'robots', content: 'noindex' }],
+    };
+  },
+};
+</script>

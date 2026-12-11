@@ -44,6 +44,7 @@
 
       <div class="flex flex-col mt-8 md:mt-0">
         <div class="mb-2 text-lg font-secondary">Community Links</div>
+        <NuxtLink class="text-sm text-gray-400" to="/ask-graig">Ask Graig</NuxtLink>
         <a
           href="https://www.facebook.com/profile.php?id=100007286447440&fref=ts"
           class="text-sm text-gray-400"
