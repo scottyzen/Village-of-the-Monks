@@ -1,12 +1,16 @@
 <template>
-  <section class="masthead" :style="{ backgroundImage: `url('${featuredImage}')` }">
+  <section class="masthead">
+    <img v-if="featuredImage" class="masthead-image" :src="featuredImage" :alt="imageAlt" />
     <div class="brush-stroke"></div>
   </section>
 </template>
 
 <script>
 export default {
-  props: ["featuredImage"]
+  props: {
+    featuredImage: { type: String, default: "" },
+    imageAlt: { type: String, default: "" }
+  }
 };
 </script>
 
@@ -14,11 +18,16 @@ export default {
 section.masthead {
   width: 100%;
   height: 75vh;
-  background-size: cover;
   position: relative;
-  background-position: center;
-  background-repeat: no-repeat;
   z-index: -1;
+}
+
+.masthead-image {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
 }
 
 @media screen and (min-width: 768px) {

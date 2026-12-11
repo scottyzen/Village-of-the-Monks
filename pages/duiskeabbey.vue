@@ -1,7 +1,8 @@
 <template>
   <div>
     <app-masthead
-      featuredImage="https://res.cloudinary.com/odriscolls/image/upload/q_auto,f_auto/v1584304548/duiske-abbey-header-large.jpg"></app-masthead>
+      featuredImage="https://res.cloudinary.com/odriscolls/image/upload/q_auto,f_auto/v1584304548/duiske-abbey-header-large.jpg"
+      imageAlt="Duiske Abbey"></app-masthead>
     <div class="container">
       <div class="flex flex-wrap justify-between">
         <div class="w-full tracking-tight text-gray-600 md:w-5/12">
@@ -84,16 +85,18 @@
 </template>
 
 <script>
+import { pageSeo } from "@/utils/seo";
+
 export default {
   head() {
-    return {
+    return pageSeo({
       title: 'Duiske Abbey | Village of the Monks',
       meta: [
         {
           hid: 'description',
           name: 'description',
           content:
-            'Duiske Abbey originated in the 13th century as the church of a Cistercian monastery, but today it is a Catholic parish church in the town of Graiguenamanagh, County Kilkenny. Where Father Gerry Byrne is the local priest.',
+            'Duiske Abbey originated in the 13th century as the church of a Cistercian monastery. Today it is a Catholic parish church in Graiguenamanagh, County Kilkenny.',
         },
         {
           name: 'keywords',
@@ -101,7 +104,7 @@ export default {
             'Graiguenamanagh, Graignamanagh, abbey, Village, Monks, South-east, Kilkenny, Carlow, Catholic, Castle, Brandon, Hill, Town, Books, Church, parish, Ireland, Duiske, monastery',
         },
       ],
-    };
+    }, "https://res.cloudinary.com/odriscolls/image/upload/q_auto,f_auto/v1584304548/duiske-abbey-header-large.jpg");
   },
   data() {
     return {

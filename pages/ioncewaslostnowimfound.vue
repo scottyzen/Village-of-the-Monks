@@ -179,8 +179,10 @@
 </template>
 
 <script>
+import { pageSeo } from "@/utils/seo";
+
 export default {
-  head: {
+  head: pageSeo({
     title: "I once was lost - now Im found | Village of the Monks",
     meta: [
       {
@@ -189,6 +191,6 @@ export default {
         content: "I once was lost - now Im found. by Arminta Wallace",
       },
     ],
-  },
+  }, "https://res.cloudinary.com/odriscolls/image/upload/q_auto,f_auto/v1584304563/river-barrow-header-large.jpg"),
 };
 </script>

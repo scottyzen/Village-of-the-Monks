@@ -51,6 +51,9 @@
 import AppMasthead from "@/components/AppMasthead.vue";
 
 export default {
+  head: {
+    meta: [{ hid: "robots", name: "robots", content: "noindex" }]
+  },
   components: {
     AppMasthead
   },

@@ -67,9 +67,11 @@
 </template>
 
 <script>
+import { pageSeo } from "@/utils/seo";
+
 export default {
-  head: {
-    title: "The Desereted Village",
+  head: pageSeo({
+    title: "The Deserted Village | Village of the Monks",
     meta: [
       {
         hid: "description",
@@ -78,6 +80,6 @@ export default {
           "The Deserted Village is a poem about Tinnahinch. Written by Eddie Power."
       }
     ]
-  }
+  }, "https://res.cloudinary.com/odriscolls/image/upload/q_auto,f_auto/v1584304567/tinnahinch-castle-header-large.jpg")
 };
 </script>

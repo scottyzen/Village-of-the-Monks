@@ -2,6 +2,7 @@
   <div>
     <app-masthead
       featuredImage="https://res.cloudinary.com/odriscolls/image/upload/q_auto,f_auto/v1584304556/brandon-header-large.jpg"
+      imageAlt="Brandon Hill"
     ></app-masthead>
     <div class="container">
       <div class="flex flex-wrap justify-between">
@@ -40,7 +41,7 @@
     <img
       src="https://res.cloudinary.com/odriscolls/image/upload/q_auto,f_auto/v1584304553/brandon-full-width.png"
       class="hidden object-cover object-center w-full md:block"
-      alt="Old photo of a cross being erected on Brandon Hill"
+      alt="Historical view of a cross being erected on Brandon Hill"
     />
     <div id="trail-details" class="container mt-12 md:my-4">
       <div class="flex flex-wrap justify-between">
@@ -91,9 +92,11 @@
 </template>
 
 <script>
+import { pageSeo } from "@/utils/seo";
+
 export default {
   head() {
-    return {
+    return pageSeo({
       title: "Brandon Hill | Village of the Monks",
       meta: [
         {
@@ -108,7 +111,7 @@ export default {
             "Graiguenamanagh, Graignamanagh, abbey, Village, Monks, South-east, Kilkenny, Carlow, Tinnahinch, Castle, Brandon, Hill, Town, Books, Pubs, Ireland, schist, rock, forestry, tracks, hillside, trailhead",
         },
       ],
-    };
+    }, "https://res.cloudinary.com/odriscolls/image/upload/q_auto,f_auto/v1584304556/brandon-header-large.jpg");
   },
 };
 </script>

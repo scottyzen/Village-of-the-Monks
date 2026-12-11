@@ -1,6 +1,6 @@
 <template>
   <div>
-    <app-masthead :featuredImage="data.main_product_image.url"></app-masthead>
+    <app-masthead :featuredImage="data.main_product_image.url" :imageAlt="data.main_product_image.alt || ''"></app-masthead>
     <div class="container">
       <div class="mb-8">
         <h1 class="title">{{ data.title[0].text }}</h1>
@@ -47,7 +47,19 @@
 </template>
 
 <script>
+import { pageSeo } from "@/utils/seo";
+
 export default {
+  head() {
+    return pageSeo({
+      title: this.data.title[0].text + " | Village of the Monks",
+      meta: [{
+        hid: "description",
+        name: "description",
+        content: this.data.product_label[0].text,
+      }],
+    }, this.data.main_product_image.url);
+  },
   async asyncData({ $prismic, params }) {
     const product = await $prismic.api
       .getByUID("product", params.uid)

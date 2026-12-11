@@ -10,7 +10,16 @@
 
 <script>
 import AppNav from "../components/AppNav";
+import { canonicalUrl } from "@/utils/seo";
+
 export default {
+  head() {
+    const url = canonicalUrl(this.$route.path);
+    return {
+      link: [{ hid: "canonical", rel: "canonical", href: url }],
+      meta: [{ hid: "og:url", property: "og:url", content: url }],
+    };
+  },
   components: {
     AppNav,
     AppFooter: () => import("@/components/AppFooter.vue"),
