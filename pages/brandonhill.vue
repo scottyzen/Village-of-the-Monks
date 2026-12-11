@@ -2,6 +2,7 @@
   <div>
     <app-masthead
       featuredImage="https://res.cloudinary.com/odriscolls/image/upload/q_auto,f_auto/v1584304556/brandon-header-large.jpg"
+      imageAlt="Brandon Hill"
     ></app-masthead>
     <div class="container">
       <div class="flex flex-wrap justify-between">
@@ -32,7 +33,7 @@
         <div class="w-full mt-8 md:w-9/20 md:-mt-32">
           <img
             src="https://res.cloudinary.com/odriscolls/image/upload/q_auto,f_auto/v1584304552/first-cross.jpg"
-            alt="One of the first crossed being erected on Brandon Hill"
+            alt="One of the first crosses being erected on Brandon Hill"
           />
         </div>
       </div>
@@ -40,18 +41,18 @@
     <img
       src="https://res.cloudinary.com/odriscolls/image/upload/q_auto,f_auto/v1584304553/brandon-full-width.png"
       class="hidden object-cover object-center w-full md:block"
-      alt="Old phone of the cross on Brandon hill being erected"
+      alt="Historical view of a cross being erected on Brandon Hill"
     />
-    <div class="container mt-12 md:my-4">
+    <div id="trail-details" class="container mt-12 md:my-4">
       <div class="flex flex-wrap justify-between">
         <div class="w-full mb-8 md:w-1/3 md:pr-8">
           <h3 class="mb-2 text-lg text-green-500 font-secondary">
             Trail Details
           </h3>
           <p>
-            A challenging walk from Graiguenamanagh along country roadways ,
-            forestry tracks and hillside paths to the highest point in County
-            Kilkenny
+            A strenuous walk along country roads, forest tracks and hillside
+            paths to the highest point in County Kilkenny. Follow the purple
+            waymarkers.
           </p>
         </div>
         <div class="w-full md:w-3/5">
@@ -59,27 +60,28 @@
             Direction to Trailhead
           </h3>
           <p>
-            Brandon Hill loop starts in the town of Graignamanagh. The trailhead
-            is at the junction on Lower Main Street.
+            The signed loop starts and finishes at the Outdoor Hub in
+            Graiguenamanagh. See the
+            <a href="https://www.sportireland.ie/outdoors/walking/trails/brandon-hill-loop" class="underline">Sport Ireland route and map</a>.
           </p>
           <div class="flex mt-8">
             <div class="w-1/3">
               <h4 class="mb-2 text-lg text-green-500 font-secondary">
                 Distance / Time
               </h4>
-              <p>18km / 7hrs</p>
+              <p>15.7 km / 5 hours</p>
             </div>
             <div class="w-1/3">
               <h4 class="mb-2 text-lg text-green-500 font-secondary">
-                High / Ascent
+                Total ascent
               </h4>
-              <p>520m / 600m</p>
+              <p>600 m</p>
             </div>
             <div class="w-1/3">
               <h4 class="mb-2 text-lg text-green-500 font-secondary">
                 Difficulty
               </h4>
-              <p>Hard</p>
+              <p>Strenuous</p>
             </div>
           </div>
         </div>
@@ -90,9 +92,11 @@
 </template>
 
 <script>
+import { pageSeo } from "@/utils/seo";
+
 export default {
   head() {
-    return {
+    return pageSeo({
       title: "Brandon Hill | Village of the Monks",
       meta: [
         {
@@ -107,7 +111,7 @@ export default {
             "Graiguenamanagh, Graignamanagh, abbey, Village, Monks, South-east, Kilkenny, Carlow, Tinnahinch, Castle, Brandon, Hill, Town, Books, Pubs, Ireland, schist, rock, forestry, tracks, hillside, trailhead",
         },
       ],
-    };
+    }, "https://res.cloudinary.com/odriscolls/image/upload/q_auto,f_auto/v1584304556/brandon-header-large.jpg");
   },
 };
 </script>

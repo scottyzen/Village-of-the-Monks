@@ -3,29 +3,25 @@
     <div>
       <app-masthead
         featuredImage="https://res.cloudinary.com/odriscolls/image/upload/q_auto,f_auto/v1584304561/main-header-large.jpg"
+        imageAlt="Graiguenamanagh and the River Barrow"
       ></app-masthead>
       <div class="container">
         <div class="flex flex-wrap justify-between">
           <div class="w-full tracking-tight text-gray-600 md:w-9/20">
             <h1 class="title">
-              <small>Graig na Manach</small>
-              Graignamanagh
+              <small>Gráig na Manach</small>
+              Graiguenamanagh
             </h1>
             <p>
-              Gráig na Manach, meaning "Village of the Monks" is considered to
-              be one of the most beautiful areas in the southeast of Ireland. It
-              is located on the River Barrow at the foot of Brandon Hill. It is
-              home to Duiske Abbey, the largest and perhaps the finest of the
-              thirty-four medieval Cistercian abbeys in Ireland.
+              Graiguenamanagh grew up around Duiske Abbey on the Kilkenny bank
+              of the River Barrow. Cross the old stone bridge and you’re in
+              Tinnahinch, County Carlow. Around here, we call the town Graig.
             </p>
             <p class="mt-4">
-              With its remarkable combination of mountain views, lush rolling
-              hills, forest and river valleys, Graignamanagh offers nature
-              lovers a plentiful feast as well as countless amenities for those
-              keen on outdoor activities. Add to these the rich heritage of
-              historical monuments and an abundance of leisure facilities and
-              Graiguenamanagh presents itself as an enormously attractive venue
-              for tourists.
+              Start at <NuxtLink to="/duiskeabbey" class="underline">Duiske Abbey</NuxtLink>,
+              follow the <NuxtLink to="/riverbarrow" class="underline">Barrow towpath</NuxtLink>,
+              or head up <NuxtLink to="/brandonhill" class="underline">Brandon Hill</NuxtLink>
+              for a view over the valley.
             </p>
           </div>
           <div
@@ -35,7 +31,7 @@
             <img
               class="shadow-lg"
               loading="lazy"
-              alt="View of Graignamanagh from the Air"
+              alt="Aerial view of Graiguenamanagh and Tinnahinch"
               v-if="width > 768 || scrollPos > 500"
               src="https://res.cloudinary.com/odriscolls/image/upload/q_auto,f_auto/v1584304554/graig-air_x2.jpg"
             />
@@ -53,12 +49,9 @@
           </div>
           <div class="w-full mt-8 tracking-tight text-gray-600 md:w-9/20">
             <p>
-              Graignamanagh expanded beyond the Abbey as a market town, aided by
-              the development of the Grand Canal and the navigation of the River
-              Barrow, which ultimately connected the town with Dublin, New Ross,
-              Waterford and Carlow. The production of wool was historically
-              important to the town’s economy and sheep rearing remains a
-              predominant agricultural activity in the hinterland.
+              Graig grew from a monastic settlement into a market town. The
+              Barrow Navigation and Grand Canal linked it to New Ross and
+              Dublin, and wool was an important part of the local economy.
             </p>
           </div>
         </div>
@@ -73,14 +66,13 @@
           <p
             class="max-w-md text-xl text-center text-white text-shadow-green font-secondary"
           >
-            It has been called Ireland's best kept secret and is a veritable
-            treasure trove of varied scenery, ancient buildings, canal boating,
-            river and hill walks, crafts, traditional pubs and much more.
+            Barges once carried goods through Graig. Today you can follow the
+            old towpath past locks and weirs along the valley.
           </p>
         </div>
       </div>
 
-      <div v-if="scrollPos > 800" class="container">
+      <div class="container">
         <!-- Brandon Hill  -->
         <page-card
           cardId="brandon-splash"
@@ -100,11 +92,8 @@
           cardId="duiske-splash"
           irishTitle="Mainistir Dhubhiske"
           title="Duiske Abbey"
-          content="Duiske Abbey was founded by William Marshall in 1204 and is one
-                of the first, largest and perhaps the finest of the thirty-four
-                medieval Cistercian monasteries in Ireland. The Abbey is the
-                parish church of Graignamanagh town and beautifully dominates
-                the town centre."
+          content="Founded in the early 1200s as a Cistercian monastery,
+                Duiske Abbey is now the parish church in the centre of Graiguenamanagh."
           link="/duiskeabbey"
           cardPosition="left"
         />
@@ -114,11 +103,8 @@
           cardId="tinnahinch-castle-splash"
           irishTitle="Caislean Tigh na hInse"
           title="Tinnahinch Castle"
-          content="Tinnahinch Castle was constructed in 1615 by the Duke of Ormonde. It
-          was built to control a crossing where a wooden bridge once spanned the
-          Barrow. The bridge linking the two settlements was originally
-          constructed in 1797. The castle was burnt around the year 1700 and has
-          lain that way ever since."
+          content="Built beside a Barrow crossing in 1615, Tinnahinch Castle
+                stands in ruins by the lock on the Carlow bank."
           link="/tinnahinchcastle"
           cardPosition="right"
         />
@@ -144,16 +130,18 @@
 </template>
 
 <script>
+import { pageSeo } from "@/utils/seo";
+
 export default {
   head() {
-    return {
+    return pageSeo({
       title: "Graiguenamanagh | Village of the Monks",
       meta: [
         {
           hid: "description",
           name: "description",
           content:
-            "Graiguenamanagh or Graignamanagh is a town in Kilkenny. Considered to be one of the most beautiful areas in the southeast of Ireland.",
+            "Explore Graiguenamanagh and Tinnahinch, from Duiske Abbey and the Barrow towpath to Brandon Hill and the stories behind the town.",
         },
         {
           name: "keywords",
@@ -161,7 +149,7 @@ export default {
             "Graiguenamanagh, Graignamanagh, river, barrow, abbey, Village, Monks, South-east, Kilkenny, Carlow, Tinnahinch, Castle, Brandon, Hill, Town, Books, Pubs, Ireland, Duiske.",
         },
       ],
-    };
+    }, "https://res.cloudinary.com/odriscolls/image/upload/q_auto,f_auto/v1584304561/main-header-large.jpg");
   },
   components: {
     Stats: () => import("@/components/Stats.vue"),
@@ -191,7 +179,7 @@ export default {
     },
   },
   destroyed() {
-    window.removeEventListener("scroll", this.handleResize);
+    window.removeEventListener("scroll", this.handleScroll);
     window.removeEventListener("resize", this.handleResize);
   },
 };
@@ -200,28 +188,6 @@ export default {
 <style lang="postcss">
 .lazybg {
   background: url("../assets/images/lazybg.jpg") repeat !important;
-}
-.title {
-  text-align: center;
-  background: url("https://res.cloudinary.com/odriscolls/image/upload/q_auto,f_auto/v1584304564/section-title-brush-4.png")
-    no-repeat center;
-  background-size: contain;
-  font-size: 2.5rem;
-  line-height: 1;
-  position: relative;
-  padding: 30px 10px 10px;
-  font-family: "rukolaregular";
-  color: #354c5f;
-  & small {
-    font-family: "festivo";
-    font-size: 1rem;
-    position: absolute;
-    top: 0;
-    left: 0;
-    right: 0;
-    line-height: 1;
-    color: rgba(51, 153, 51, 0.75);
-  }
 }
 p {
   @apply text-gray-600;
@@ -233,9 +199,6 @@ p {
 }
 .font-primary {
   font-family: "rukolaregular";
-}
-.font-secondary {
-  font-family: festivo;
 }
 .text-shadow-green {
   text-shadow: 0 1px 3px rgba(39, 97, 39, 0.5);

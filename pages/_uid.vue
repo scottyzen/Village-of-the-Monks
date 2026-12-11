@@ -1,6 +1,6 @@
 <template>
   <div>
-    <app-masthead :featuredImage="post.featured_image.url"></app-masthead>
+    <app-masthead :featuredImage="post.featured_image.url" :imageAlt="post.featured_image.alt || ''"></app-masthead>
     <div class="container">
       <div class="mb-8">
         <h1 class="title">
@@ -14,15 +14,17 @@
 </template>
 
 <script>
+import { pageSeo } from "@/utils/seo";
+
 export default {
   head() {
-    return {
+    return pageSeo({
       title: this.post.title[0].text + " | Village of the Monks",
       meta: [
         {
           hid: "description",
           name: "description",
-          content: this.post.discription,
+          content: this.post.discription || this.post.title[0].text,
         },
         {
           hid: "keywords",
@@ -30,13 +32,13 @@ export default {
           content: this.post.keywords,
         },
       ],
-    };
+    }, this.post.featured_image.url);
   },
   async asyncData({ $prismic, params, error }) {
     try {
       const post = (await $prismic.api.getByUID("page", params.uid)).data;
       return { post };
-    } catch (e) {
+    } catch  {
       error({ statusCode: 404, message: "Page not found" });
     }
   },

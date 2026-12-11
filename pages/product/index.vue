@@ -20,6 +20,8 @@
 </template>
 
 <script>
+import { pageSeo } from "@/utils/seo";
+
 export default {
   async asyncData({ $prismic }) {
     const posts = await $prismic.api.query(
@@ -29,8 +31,13 @@ export default {
       posts: posts.results,
     };
   },
-  head: {
+  head: pageSeo({
     title: "Blog",
-  },
+    meta: [{
+      hid: "description",
+      name: "description",
+      content: "Website about Graignamanagh and the surrounding areas.",
+    }],
+  }, "https://res.cloudinary.com/odriscolls/image/upload/q_auto,f_auto/v1584304556/brandon-header-large.jpg"),
 };
 </script>

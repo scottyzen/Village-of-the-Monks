@@ -10,7 +10,16 @@
 
 <script>
 import AppNav from "../components/AppNav";
+import { canonicalUrl } from "@/utils/seo";
+
 export default {
+  head() {
+    const url = canonicalUrl(this.$route.path);
+    return {
+      link: [{ hid: "canonical", rel: "canonical", href: url }],
+      meta: [{ hid: "og:url", property: "og:url", content: url }],
+    };
+  },
   components: {
     AppNav,
     AppFooter: () => import("@/components/AppFooter.vue"),
@@ -58,6 +67,33 @@ body {
   background-size: 600px;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
+}
+
+.title {
+  text-align: center;
+  background: url("https://res.cloudinary.com/odriscolls/image/upload/q_auto,f_auto/v1584304564/section-title-brush-4.png")
+    no-repeat center;
+  background-size: contain;
+  font-size: 2.5rem;
+  line-height: 1;
+  position: relative;
+  padding: 30px 10px 10px;
+  font-family: "rukolaregular";
+  color: #354c5f;
+  & small {
+    font-family: "festivo";
+    font-size: 1rem;
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    line-height: 1;
+    color: rgba(51, 153, 51, 0.75);
+  }
+}
+
+.font-secondary {
+  font-family: festivo;
 }
 
 .fade-leave-active {

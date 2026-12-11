@@ -5,28 +5,19 @@
     />
     <main class="container">
       <div class="mx-auto max-w-xl">
-        <h1 class="title">Ask Graig</h1>
+        <h1 class="title">
+          <small>Community</small>
+          Ask Graig
+        </h1>
         <p class="mt-4">
           Wondering about an old building or a name you’ve heard all your life?
           Ask a question about Graig or Tinnahinch, share a memory, or tell us
           about an old photo. You don’t need an account.
         </p>
 
-        <section class="mt-8" aria-labelledby="archive-question">
-          <h2 id="archive-question" class="text-lg font-secondary">From the archive</h2>
-          <p class="mt-2">
-            Do you remember hearing about the old fives alley at Maher’s Hill?
-            The Historical Society points it out in
-            <a
-              class="underline"
-              href="https://www.kilkennylibrary.ie/media/qzgbasvr/mary_bur_book_6-1.pdf#page=33"
-            >Mary Burtchaell’s sketch of Graig from around 1855</a>.
-            We’d love to know what people remember about it.
-          </p>
-        </section>
-
         <form
           class="mt-8 space-y-5"
+          aria-label="Ask Graig"
           name="ask-graig"
           method="POST"
           action="/ask-graig/thanks/"
@@ -83,6 +74,18 @@
             Send to Ask Graig
           </button>
         </form>
+
+        <aside class="mt-14 border-t border-gray-300 pt-6" aria-labelledby="archive-story">
+          <h2 id="archive-story" class="mb-2 text-lg text-green-500 font-secondary">From the archive</h2>
+          <p>
+            A sketch of Graig from around 1855 shows the old fives alley at
+            Maher’s Hill, where people played a game a bit like handball.
+            <a
+              class="underline"
+              href="https://www.kilkennylibrary.ie/media/qzgbasvr/mary_bur_book_6-1.pdf#page=33"
+            >See Mary Burtchaell’s sketch and the Historical Society’s notes</a>.
+          </p>
+        </aside>
       </div>
     </main>
   </div>
