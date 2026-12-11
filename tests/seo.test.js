@@ -56,7 +56,8 @@ for (const [route, image] of pages) {
   if (image) assert.ok(getMeta("og:image").endsWith(image), `${route}: wrong image`);
   assert.strictEqual(getMeta("twitter:image"), getMeta("og:image"));
   const images = (html.match(/<img\b[^>]*>/g) || []).map(attributes);
-  assert.ok(images.some((tag) => tag.class === "masthead-image" && tag.src === getMeta("og:image")));
+  assert.ok(images.some((tag) => tag.class === "masthead-image" &&
+    new URL(tag.src, canonical).href === getMeta("og:image")), `${route}: masthead image does not match og:image`);
 }
 
 const backup = fs.readFileSync("dist/index_backup/index.html", "utf8");

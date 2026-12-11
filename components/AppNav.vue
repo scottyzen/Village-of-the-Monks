@@ -15,19 +15,21 @@
       <!-- Desktop Menu -->
       <nav
         aria-label="Main navigation"
-        class="desktop-navigation hidden font-medium leading-tight tracking-tight text-gray-900 md:flex"
+        class="desktop-navigation hidden font-medium leading-tight tracking-tight text-gray-900 lg:flex"
       >
-        <NuxtLink to="/explore" class="whitespace-nowrap">Explore Graig</NuxtLink>
-        <NuxtLink to="/ask-graig" class="whitespace-nowrap">Ask Graig</NuxtLink>
+        <NuxtLink v-for="link in links" :key="link.to" :to="link.to" class="whitespace-nowrap">
+          {{ link.label }}
+        </NuxtLink>
       </nav>
 
       <!-- Burger Button -->
-      <div class="md:hidden">
+      <div class="lg:hidden">
         <button
+          ref="menuToggle"
           type="button"
           class="block"
           aria-label="Toggle navigation"
-          :aria-expanded="mobileMenuIsOpen"
+          :aria-expanded="mobileMenuIsOpen ? 'true' : 'false'"
           aria-controls="mobile-menu"
           @click="mobileMenuIsOpen = !mobileMenuIsOpen"
         >
@@ -42,7 +44,7 @@
 
       <!-- Mobile Menu Dropdown -->
       <transition name="bounce">
-        <div v-show="mobileMenuIsOpen" id="mobile-menu" class="fixed top-0 left-0 w-full p-6">
+        <nav v-show="mobileMenuIsOpen" id="mobile-menu" aria-label="Mobile navigation" class="fixed top-0 left-0 w-full p-6" @keydown.esc.stop="closeMenu">
           <div
             class="relative flex items-center p-4 bg-white rounded-md shadow-md"
           >
@@ -50,17 +52,18 @@
               type="button"
               aria-label="Close navigation"
               class="absolute top-0 right-0 m-4"
-              @click="mobileMenuIsOpen = false"
+              @click="closeMenu"
             >
               <img width="48" alt="" src="~/assets/images/close.svg" />
             </button>
-            <div @click="mobileMenuIsOpen = false" class="flex flex-col">
-              <NuxtLink class="p-2" to="/">Home</NuxtLink>
-              <NuxtLink class="p-2" to="/explore">Explore Graig</NuxtLink>
-              <NuxtLink class="p-2" to="/ask-graig">Ask Graig</NuxtLink>
+            <div class="flex flex-col">
+              <NuxtLink class="p-2" to="/" @click.native="mobileMenuIsOpen = false">Home</NuxtLink>
+              <NuxtLink v-for="link in links" :key="link.to" class="p-2" :to="link.to" @click.native="mobileMenuIsOpen = false">
+                {{ link.label }}
+              </NuxtLink>
             </div>
           </div>
-        </div>
+        </nav>
       </transition>
     </div>
   </div>
@@ -71,7 +74,20 @@ export default {
   data() {
     return {
       mobileMenuIsOpen: false,
+      links: [
+        { label: 'Places to See', to: '/explore' },
+        { label: 'Things to Do', to: '/visit#do' },
+        { label: 'Plan Your Visit', to: '/visit' },
+        { label: 'Stories & Poems', to: '/stories' },
+        { label: 'Ask Graig', to: '/ask-graig' },
+      ],
     };
+  },
+  methods: {
+    closeMenu() {
+      this.mobileMenuIsOpen = false;
+      this.$nextTick(() => this.$refs.menuToggle.focus());
+    },
   },
 };
 </script>
@@ -96,8 +112,14 @@ export default {
   background: url("https://res.cloudinary.com/odriscolls/image/upload/q_auto,f_auto/v1584304562/nav-bg.png");
   background-size: 100% 100%;
   padding: 10px 26px 12px 52px;
-  gap: 28px;
-  font-size: 16px;
+  gap: 20px;
+  font-size: 15px;
+}
+
+.desktop-navigation a:hover,
+.desktop-navigation a:focus-visible {
+  text-decoration: underline;
+  text-underline-offset: 0.25em;
 }
 
 .bounce-enter-active {
