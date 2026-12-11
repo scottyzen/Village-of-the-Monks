@@ -20,32 +20,42 @@
         <NuxtLink to="/duiskeabbey">Duiske Abbey</NuxtLink>
         <NuxtLink to="/tinnahinchcastle">Tinnahinch Castle</NuxtLink>
         <NuxtLink to="/riverbarrow">River Barrow</NuxtLink>
+        <NuxtLink to="/ask-graig" class="whitespace-nowrap">Ask Graig</NuxtLink>
       </nav>
 
       <!-- Burger Button -->
       <div class="md:hidden">
-        <img
+        <button
+          type="button"
+          class="block"
+          aria-label="Toggle navigation"
+          :aria-expanded="mobileMenuIsOpen"
+          aria-controls="mobile-menu"
           @click="mobileMenuIsOpen = !mobileMenuIsOpen"
-          width="48"
-          alt="menu"
-          src="~/assets/images/menu.svg"
-          style="filter: drop-shadow(0 1px 3px rgba(0, 0, 0, 0.25))"
-        />
+        >
+          <img
+            width="48"
+            alt=""
+            src="~/assets/images/menu.svg"
+            style="filter: drop-shadow(0 1px 3px rgba(0, 0, 0, 0.25))"
+          />
+        </button>
       </div>
 
       <!-- Mobile Menu Dropdown -->
       <transition name="bounce">
-        <div v-if="mobileMenuIsOpen" class="fixed top-0 left-0 w-full p-6">
+        <div v-show="mobileMenuIsOpen" id="mobile-menu" class="fixed top-0 left-0 w-full p-6">
           <div
             class="relative flex items-center p-4 bg-white rounded-md shadow-md"
           >
-            <img
-              @click="mobileMenuIsOpen = false"
-              width="48"
-              alt="close menu"
-              src="~/assets/images/close.svg"
+            <button
+              type="button"
+              aria-label="Close navigation"
               class="absolute top-0 right-0 m-4"
-            />
+              @click="mobileMenuIsOpen = false"
+            >
+              <img width="48" alt="" src="~/assets/images/close.svg" />
+            </button>
             <div @click="mobileMenuIsOpen = false" class="flex flex-col">
               <NuxtLink class="p-2" to="/">Home</NuxtLink>
               <NuxtLink class="p-2" to="/brandonhill">Brandon Hill</NuxtLink>
@@ -54,6 +64,7 @@
                 >Tinnahinch Castle</NuxtLink
               >
               <NuxtLink class="p-2" to="/riverbarrow">River Barrow</NuxtLink>
+              <NuxtLink class="p-2" to="/ask-graig">Ask Graig</NuxtLink>
             </div>
           </div>
         </div>
