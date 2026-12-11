@@ -154,7 +154,7 @@ export default {
 </script>
 
 <style scoped>
-section.visit-masthead {
+section.masthead.visit-masthead {
   height: clamp(16rem, 42vh, 24rem);
 }
 </style>
