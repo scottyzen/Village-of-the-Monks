@@ -80,20 +80,21 @@ body {
   padding: 30px 10px 10px;
   font-family: "rukolaregular";
   color: #354c5f;
-  & small {
-    font-family: "festivo";
-    font-size: 1rem;
-    position: absolute;
-    top: 0;
-    left: 0;
-    right: 0;
-    line-height: 1;
-    color: rgba(51, 153, 51, 0.75);
-  }
+}
+
+.title small {
+  font-family: "festivo";
+  font-size: 1rem;
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  line-height: 1;
+  color: rgba(51, 153, 51, 0.75);
 }
 
 .font-secondary {
-  font-family: festivo;
+  font-family: "festivo";
 }
 
 .fade-leave-active {
