@@ -3,6 +3,7 @@
     <div>
       <app-masthead
         featuredImage="https://res.cloudinary.com/odriscolls/image/upload/q_auto,f_auto/v1584304561/main-header-large.jpg"
+        imageAlt="Graiguenamanagh and the River Barrow"
       ></app-masthead>
       <div class="container">
         <div class="flex flex-wrap justify-between">
@@ -129,9 +130,11 @@
 </template>
 
 <script>
+import { pageSeo } from "@/utils/seo";
+
 export default {
   head() {
-    return {
+    return pageSeo({
       title: "Graiguenamanagh | Village of the Monks",
       meta: [
         {
@@ -146,7 +149,7 @@ export default {
             "Graiguenamanagh, Graignamanagh, river, barrow, abbey, Village, Monks, South-east, Kilkenny, Carlow, Tinnahinch, Castle, Brandon, Hill, Town, Books, Pubs, Ireland, Duiske.",
         },
       ],
-    };
+    }, "https://res.cloudinary.com/odriscolls/image/upload/q_auto,f_auto/v1584304561/main-header-large.jpg");
   },
   components: {
     Stats: () => import("@/components/Stats.vue"),

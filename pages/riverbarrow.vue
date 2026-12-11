@@ -1,7 +1,8 @@
 <template>
   <div>
     <app-masthead
-      featuredImage="https://res.cloudinary.com/odriscolls/image/upload/q_auto,f_auto/v1584304563/river-barrow-header-large.jpg"></app-masthead>
+      featuredImage="https://res.cloudinary.com/odriscolls/image/upload/q_auto,f_auto/v1584304563/river-barrow-header-large.jpg"
+      imageAlt="The River Barrow"></app-masthead>
     <div class="container">
       <div class="flex flex-wrap justify-between">
         <div class="w-full tracking-tight text-gray-600 md:w-9/20">
@@ -112,9 +113,11 @@
 </template>
 
 <script>
+import { pageSeo } from "@/utils/seo";
+
 export default {
   head() {
-    return {
+    return pageSeo({
       title: 'River Barrow | Village of the Monks',
       meta: [
         {
@@ -129,7 +132,7 @@ export default {
             'Graiguenamanagh, Graignamanagh, river, barrow, abbey, Village, Monks, Wexford, Kilkenny, Carlow, Kildare, navigation, Town, Books, Pubs, Ireland, Duiske, Slieve, Bloom, Mountains',
         },
       ],
-    };
+    }, "https://res.cloudinary.com/odriscolls/image/upload/q_auto,f_auto/v1584304563/river-barrow-header-large.jpg");
   },
 };
 </script>
