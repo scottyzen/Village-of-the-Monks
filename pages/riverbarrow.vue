@@ -83,7 +83,7 @@
 
       <div class="flex flex-wrap justify-between">
         <div class="w-full md:w-9/20">
-          <h2 class="title">George Semple Bridge</h2>
+          <h2 id="bridge" class="title">George Semple Bridge</h2>
           <p>
             A stone bridge existed on the site of the present bridge before 1641. Following their
             retreat to Graignamanagh after the battle of Ballinvegga in 1643, general Thomas
@@ -93,10 +93,9 @@
         </div>
         <div class="w-full mt-4 md:w-9/20">
           <p>
-            Some 120 years later, the “great flood” of 1763 probably destroyed the bridge. The
-            present bridge, built in 1767, was built to the design of George Smith, a pupil of
-            George Semple, though it has traditionally been attributed to the master himself, making
-            it of national architectural importance.
+            The earlier bridge was probably lost in the flood of 1763. The
+            <a href="https://www.buildingsofireland.ie/buildings-search/building/12318004/graiguenamanagh-bridge-graiguenamanagh-graiguenamanagh-co-kilkenny" class="underline">National Inventory of Architectural Heritage</a>
+            dates the present seven-arch bridge to 1764–67 and attributes its design to George Smith.
           </p>
           <p class="mt-4">
             During the 1798 Rebellion, the Crown forces blew up the arch of the bridge nearest the

@@ -11,19 +11,14 @@
             Tinnahinch Castle
           </h1>
           <p class="mb-4">
-            Tinnahinch Castle was constructed in 1615 by James Butler the Duke
-            of Ormonde. It was built to control a crossing where a wooden bridge
-            once spanned the Barrow. The bridge linking the two settlements was
-            originally constructed in 1797. The castle was burnt around the year
-            1700 and has lain that way ever since.
+            Tinnahinch Castle was built in 1615 by James Butler to control a
+            crossing of the Barrow. The ruins stand beside the lock on the
+            Carlow bank. The present <a href="/riverbarrow/#bridge" class="underline">stone bridge</a>
+            was built between 1764 and 1767.
           </p>
           <p>
-            Tinnahinch Castle, beside the lock, was a Butler castle built to
-            defend the ford. In the 1540s a wooden bridge was built across the
-            river here and the castle was an important defensive position in the
-            prolonged struggle between the Butlers and the Kavanaghs. The castle
-            was further strengthened in the seventeenth century and was held by
-            the Confederates in the Cromwellian wars
+            The <a href="https://consult.kilkenny.ie/en/consultation/graiguenamanaghtinnahinch-draft-joint-lap/chapter/02-graiguenamanagh-tinnahinch-context" class="underline">council’s heritage account</a>
+            records that the castle burned around 1700.
           </p>
         </div>
         <div class="w-full mt-4 md:w-5/12 md:-mt-32">
@@ -36,7 +31,13 @@
 
       <div class="flex justify-center mt-16">
         <div class="w-full mt-8 tracking-tight text-gray-600">
-          <h3 class="title">Ancient Castle to be Demolished</h3>
+          <h2 class="title">From the archive: Ancient Castle to be Demolished</h2>
+          <p class="mb-4">
+            This undated newspaper clipping mixes local history with folklore.
+            The banquet story is a legend, not a documented event. Another
+            version was recorded in the
+            <a href="https://www.duchas.ie/en/cbes/4758546/4753467/5015420" class="underline">Schools’ Collection</a>.
+          </p>
           <p class="mb-2">
             At Tinnahinch (Tighe-na-hinse, the House of the Island or River
             Meadow), Co. Carlow, there stands the ruins of an old castle, a
@@ -100,7 +101,7 @@ export default {
           hid: "description",
           name: "description",
           content:
-            "Tinnahinch Castle was constructed in 1615 by James Butler the Duke of Ormonde. It was built to control a crossing where a wooden bridge once spanned the Barrow. Today the castle stands in ruins on the Carlow side of the river Barrow",
+            "Tinnahinch Castle was constructed in 1615 by James Butler. It was built to control a crossing where a wooden bridge once spanned the Barrow. Today the castle stands in ruins on the Carlow side of the river Barrow",
         },
         {
           name: "keywords",
