@@ -118,14 +118,14 @@ const sections = [
     title: 'What to do',
     entries: [
       {
-        name: 'Walk the Barrow Way towards St Mullins',
-        url: 'https://www.waterwaysireland.org/our-waterways/barrow-navigation/the-barrow-way/graiguenamanagh-to-st-mullins',
-        detail: 'Follow the riverside towpath. Check Waterways Ireland for route information before setting out.',
+        name: 'Barrow Way to St Mullins (route map, PDF)',
+        url: 'https://www.sportireland.ie/sites/default/files/media/maps/BARW%20-%20Map%2012%20Graiguenamanagh%20to%20St.Mullins.pdf',
+        detail: 'Follow the towpath downstream. Use Sport Ireland’s map and check local path conditions before setting out.',
       },
       {
-        name: 'Barrow Valley Activities Hub',
-        url: 'https://barrowvalleyactivitieshub.ie/activities-the-hub/',
-        detail: 'Find local outdoor activity providers and book directly with them.',
+        name: 'Riverboat Adventures',
+        url: 'https://www.discoverireland.ie/kilkenny/riverboat-adventures',
+        detail: 'See the valley from the water on a boat trip leaving from the quayside in Graig.',
       },
       {
         name: 'Town of Books',
@@ -154,7 +154,7 @@ export default {
 </script>
 
 <style scoped>
-section.visit-masthead {
+section.masthead.visit-masthead {
   height: clamp(16rem, 42vh, 24rem);
 }
 </style>
