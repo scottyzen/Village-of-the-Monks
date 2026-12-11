@@ -17,25 +17,11 @@
               Tinnahinch, County Carlow. Around here, we call the town Graig.
             </p>
             <p class="mt-4">
-              Start at the abbey, follow the towpath along the Barrow, or head
-              up Brandon Hill for a view over the valley.
+              Start at <NuxtLink to="/duiskeabbey" class="underline">Duiske Abbey</NuxtLink>,
+              follow the <NuxtLink to="/riverbarrow" class="underline">Barrow towpath</NuxtLink>,
+              or head up <NuxtLink to="/brandonhill" class="underline">Brandon Hill</NuxtLink>
+              for a view over the valley.
             </p>
-            <nav
-              aria-label="Explore Graiguenamanagh"
-              class="explore-links mt-6 rounded-sm p-5 text-yellow-900 shadow-lg"
-            >
-              <ul>
-                <li>
-                  <a href="#sights" class="block py-2 font-semibold underline">Visit Graig</a>
-                </li>
-                <li>
-                  <a href="/brandonhill/#trail-details" class="block py-2 font-semibold underline">Walks</a>
-                </li>
-                <li>
-                  <NuxtLink to="/duiskeabbey" class="block py-2 font-semibold underline">Local history</NuxtLink>
-                </li>
-              </ul>
-            </nav>
           </div>
           <div
             class="w-full mt-8 transition-all duration-150 mobile-dont-move md:w-9/20 md:-mt-32 ease"
@@ -51,8 +37,15 @@
           </div>
         </div>
         <div
-          class="flex justify-end md:mt-16"
+          class="flex flex-col-reverse flex-wrap justify-between md:flex-row md:mt-16"
         >
+          <div
+            class="w-full mt-8 transition-all duration-150 mobile-dont-move md:mt-0 md:w-5/12 ease"
+            :style="{ transform: `translate3D(0, ${scrollPos * 0.05}px, 0)` }"
+          >
+            <!-- Stats -->
+            <stats />
+          </div>
           <div class="w-full mt-8 tracking-tight text-gray-600 md:w-9/20">
             <p>
               Graig grew from a monastic settlement into a market town. The
@@ -78,7 +71,7 @@
         </div>
       </div>
 
-      <div id="sights" class="container">
+      <div class="container">
         <!-- Brandon Hill  -->
         <page-card
           cardId="brandon-splash"
@@ -156,6 +149,7 @@ export default {
     };
   },
   components: {
+    Stats: () => import("@/components/Stats.vue"),
     PageCard: () => import("@/components/PageCard.vue"),
   },
   data() {
@@ -189,9 +183,6 @@ export default {
 </script>
 
 <style lang="postcss">
-.explore-links {
-  background-color: #dcb629;
-}
 .lazybg {
   background: url("../assets/images/lazybg.jpg") repeat !important;
 }
