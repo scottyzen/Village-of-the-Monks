@@ -9,14 +9,14 @@
           <small>Community</small>
           Ask Graig
         </h1>
-        <p class="mt-4">
+        <p class="mt-5 text-lg leading-relaxed">
           Wondering about an old building or a name you’ve heard all your life?
           Ask a question about Graig or Tinnahinch, share a memory, or tell us
           about an old photo. You don’t need an account.
         </p>
 
         <form
-          class="mt-8 space-y-5"
+          class="ask-graig-form mt-10 space-y-6"
           aria-label="Ask Graig"
           name="ask-graig"
           method="POST"
@@ -29,8 +29,9 @@
             <label>Leave this blank <input name="bot-field" tabindex="-1" autocomplete="off" /></label>
           </div>
           <div>
-            <label for="ask-topic" class="block mb-1 font-semibold">What’s on your mind?</label>
-            <select id="ask-topic" name="topic" class="w-full rounded border border-gray-500 bg-white p-2" required>
+            <label for="ask-topic" class="block mb-2 text-lg font-semibold">What’s on your mind?</label>
+            <p id="ask-topic-note" class="mb-2 text-sm text-gray-600">Choose the closest fit — it helps us understand your message.</p>
+            <select id="ask-topic" name="topic" class="w-full rounded border-2 border-gray-400 bg-white px-3 py-3 text-base leading-normal" aria-describedby="ask-topic-note" required>
               <option value="">Choose one</option>
               <option value="question">Ask a question</option>
               <option value="memory">Share a memory</option>
@@ -38,45 +39,45 @@
             </select>
           </div>
           <div>
-            <label for="ask-message" class="block mb-1 font-semibold">Your question or story</label>
+            <label for="ask-message" class="block mb-2 text-lg font-semibold">Your question or story</label>
             <textarea
               id="ask-message"
               name="message"
               rows="5"
               maxlength="2000"
-              class="w-full rounded border border-gray-500 bg-white p-2"
+              class="w-full rounded border-2 border-gray-400 bg-white px-3 py-3 text-base leading-normal"
               aria-describedby="ask-message-note"
               required
             ></textarea>
-            <p id="ask-message-note" class="mt-1 text-sm">
+            <p id="ask-message-note" class="mt-2 text-sm text-gray-600">
               For a photo, tell us what it shows and roughly when it was taken.
               Please leave out private details about other people.
             </p>
           </div>
           <div>
-            <label for="ask-email" class="block mb-1 font-semibold">Email (optional)</label>
+            <label for="ask-email" class="block mb-2 text-lg font-semibold">Email <span class="font-normal">(optional)</span></label>
             <input
               id="ask-email"
               name="email"
               type="email"
               maxlength="254"
               autocomplete="email"
-              class="w-full rounded border border-gray-500 bg-white p-2"
+              class="w-full rounded border-2 border-gray-400 bg-white px-3 py-3 text-base leading-normal"
               aria-describedby="ask-privacy"
             />
           </div>
-          <p id="ask-privacy" class="text-sm">
+          <p id="ask-privacy" class="pt-1 text-sm leading-relaxed text-gray-600">
             Submissions go privately to the site owner through Netlify. If you
             leave an email address, it’s only for a reply or follow-up. We’ll ask
             before publishing anything you send.
           </p>
-          <button type="submit" class="rounded bg-yellow-400 px-5 py-2 font-semibold text-yellow-900 hover:bg-yellow-500">
+          <button type="submit" class="rounded bg-yellow-400 px-5 py-3 font-semibold text-yellow-900 hover:bg-yellow-500 focus:outline-none focus:ring-2 focus:ring-green-600 focus:ring-offset-2">
             Send to Ask Graig
           </button>
         </form>
 
-        <aside class="mt-14 border-t border-gray-300 pt-6" aria-labelledby="archive-story">
-          <h2 id="archive-story" class="mb-2 text-lg text-green-500 font-secondary">From the archive</h2>
+        <aside class="mt-16 border-t border-gray-300 pt-6" aria-labelledby="archive-story">
+          <h2 id="archive-story" class="mb-3 text-lg text-green-500 font-secondary">From the archive</h2>
           <p>
             A sketch of Graig from around 1855 shows the old fives alley at
             Maher’s Hill, where people played a game a bit like handball.
@@ -105,3 +106,19 @@ export default {
   },
 };
 </script>
+
+<style scoped>
+.ask-graig-form input,
+.ask-graig-form select,
+.ask-graig-form textarea {
+  box-shadow: 0 1px 2px rgba(53, 76, 95, 0.12);
+}
+
+.ask-graig-form input:focus,
+.ask-graig-form select:focus,
+.ask-graig-form textarea:focus {
+  border-color: #5b8f58;
+  box-shadow: 0 0 0 3px rgba(91, 143, 88, 0.25);
+  outline: 0;
+}
+</style>
