@@ -1,24 +1,21 @@
 <template>
   <section :id="section.id" class="visit-category" :aria-labelledby="section.id + '-title'">
-    <h2 :id="section.id + '-title'" class="title">
-      <small>{{ section.kicker }}</small>
+    <component :is="isFirst ? 'h1' : 'h2'" :id="section.id + '-title'" class="title">
+      <small>{{ isFirst ? 'Visit Graig' : section.kicker }}</small>
       {{ section.title }}
-    </h2>
+    </component>
     <p class="visit-category-summary">{{ section.summary }}</p>
     <ul class="visit-category-entries">
       <li v-for="entry in section.entries.slice(0, 3)" :key="entry.name">
-        <a v-if="entry.url" :href="entry.url">{{ entry.name }}</a>
-        <span v-else>{{ entry.name }}</span>
+        <component :is="isFirst ? 'h2' : 'h3'" class="visit-entry-title text-lg text-green-500 font-secondary">
+          <a v-if="entry.url" class="underline" :href="entry.url">{{ entry.name }}</a>
+          <span v-else>{{ entry.name }}</span>
+        </component>
         <p>{{ entry.detail }}</p>
-        <p v-if="entry.contactLinks" class="visit-category-contacts">
-          <template v-for="(link, index) in entry.contactLinks">
-            <span v-if="index" :key="link.url + '-separator'" aria-hidden="true"> · </span>
-            <a :key="link.url" :href="link.url">{{ link.label }}</a>
-          </template>
-        </p>
+        <contact-links v-if="entry.contactLinks" :links="entry.contactLinks" />
       </li>
     </ul>
-    <NuxtLink class="visit-category-link" :to="'/visit/' + section.id">
+    <NuxtLink class="button visit-category-link" :to="'/visit/' + section.id">
       {{ section.linkLabel }}
     </NuxtLink>
   </section>
@@ -28,6 +25,7 @@
 export default {
   props: {
     section: { type: Object, required: true },
+    isFirst: { type: Boolean, default: false },
   },
 };
 </script>
@@ -40,72 +38,48 @@ export default {
   text-align: center;
 }
 
+.visit-category:first-child {
+  border-top: 0;
+  padding-top: 0;
+}
+
 .visit-category-summary {
   color: #4b5563;
   line-height: 1.6;
   margin: 1rem auto 0;
   max-width: 38rem;
+  text-wrap: balance;
 }
 
 .visit-category-entries {
   display: grid;
-  gap: 1rem;
-  margin-top: 2rem;
+  gap: 2rem 2.5rem;
+  margin-top: 2.5rem;
   text-align: left;
 }
 
 .visit-category-entries li {
-  background: rgba(255, 255, 255, 0.92);
-  border: 1px solid rgba(53, 76, 95, 0.16);
-  border-top: 3px solid #7db070;
-  box-shadow: 0 4px 12px rgba(53, 76, 95, 0.06);
   min-width: 0;
-  padding: 1.5rem;
 }
 
-.visit-category-entries a,
-.visit-category-entries span {
-  color: #354c5f;
-  font-weight: 600;
+.visit-entry-title {
+  line-height: 1.25;
+  text-wrap: balance;
 }
 
-.visit-category-entries a {
-  text-decoration: underline;
-  text-decoration-color: rgba(125, 176, 112, 0.8);
-  text-decoration-thickness: 2px;
+.visit-entry-title a {
   text-underline-offset: 0.2em;
 }
 
 .visit-category-entries p {
   color: #4b5563;
-  font-size: 0.9rem;
-  line-height: 1.45;
+  line-height: 1.65;
   margin-top: 0.5rem;
-}
-
-.visit-category-entries .visit-category-contacts {
-  font-size: 0.8rem;
-  line-height: 1.8;
-  margin-top: 0.8rem;
-}
-
-.visit-category-contacts a {
-  font-weight: 400;
+  text-wrap: pretty;
 }
 
 .visit-category-link {
-  background: #facc15;
-  color: #713f12;
-  display: inline-block;
-  font-family: "festivo";
   margin-top: 2rem;
-  min-width: 14rem;
-  padding: 0.75rem 1.5rem;
-}
-
-.visit-category-link:hover,
-.visit-category-link:focus-visible {
-  background: #eab308;
 }
 
 @media (min-width: 768px) {

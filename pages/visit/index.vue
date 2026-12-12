@@ -8,21 +8,12 @@
 
     <main class="container">
       <div class="mx-auto max-w-4xl">
-        <h1 class="title">
-          <small>Plan your trip</small>
-          Visit Graig
-        </h1>
-        <p class="mx-auto mt-5 max-w-xl text-center text-lg leading-relaxed text-gray-600">
-          A few places to stay, eat and drink on both sides of the Barrow,
-          and some ideas for a day in Graiguenamanagh and Tinnahinch.
-          Check with venues before travelling, especially outside summer.
-        </p>
-
         <div class="visit-categories">
           <visit-category-card
-            v-for="section in sections"
+            v-for="(section, index) in sections"
             :key="section.id"
             :section="section"
+            :is-first="index === 0"
           />
         </div>
       </div>

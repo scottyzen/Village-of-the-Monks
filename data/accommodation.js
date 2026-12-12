@@ -1,4 +1,6 @@
 export default [
+  { name: 'Knockbodly Heights', url: 'https://www.airbnb.ie/rooms/38808033', detail: 'Five-bedroom farmhouse near Graig, at the foot of Brandon Hill.' },
+  { name: 'The Stables', url: 'https://www.airbnb.ie/rooms/1655824233565640999', detail: 'One-bedroom converted stable in the Barrow Valley hills, near Graig.' },
   {
     name: 'The Poachers Rest',
     detail: 'Self-catering accommodation at Turf Market in Graig.',
@@ -6,6 +8,15 @@ export default [
       { label: 'Facebook', url: 'https://www.facebook.com/profile.php?id=61578089245553' },
       { label: 'Instagram', url: 'https://www.instagram.com/poachers_rest_graiguenamangh/' },
       { label: 'Email', url: 'mailto:restingpoacher@gmail.com' },
+    ],
+  },
+  {
+    name: 'Waterside Guesthouse',
+    url: 'https://www.watersideguesthouse.com/accommodation',
+    detail: 'Riverside rooms in a converted corn store on the quay, in the centre of Graig.',
+    contactLinks: [
+      { label: 'Email', url: 'mailto:info@watersideguesthouse.com' },
+      { label: 'Facebook', url: 'https://www.facebook.com/Waterside-Guesthouse-234902169897464/' },
     ],
   },
   { name: 'Abbey View', url: 'https://www.airbnb.com/rooms/23324118', detail: 'Holiday apartment in central Graig.' },
@@ -38,14 +49,6 @@ export default [
   { name: 'Nancy’s', url: 'https://www.airbnb.ie/rooms/1545123081551621096', detail: 'Holiday townhouse in the Fairview area of Graig.' },
   { name: 'Riverview Apartment', url: 'https://www.airbnb.com/rooms/1339907290752133562', detail: 'Two-bedroom holiday apartment in Graig.' },
   { name: 'Silair', url: 'https://www.airbnb.ie/rooms/1384690369005318638', detail: 'Self-catering house in Graig.' },
-  {
-    name: 'Waterside Guesthouse',
-    url: 'https://www.watersideguesthouse.com/accommodation',
-    detail: 'Riverside rooms in a converted corn store on the quay, in the centre of Graig.',
-    contactLinks: [
-      { label: 'Email', url: 'mailto:info@watersideguesthouse.com' },
-      { label: 'Facebook', url: 'https://www.facebook.com/Waterside-Guesthouse-234902169897464/' },
-    ],
-  },
+  { name: 'The Weavers Cottage', url: 'https://www.airbnb.ie/rooms/16075510', detail: 'Restored three-bedroom town house in central Graig.' },
   { name: 'Weir View Apartment', url: 'https://www.airbnb.ie/rooms/1121040844619586664', detail: 'Riverfront holiday apartment in Graig or Tinnahinch.' },
 ];

@@ -76,7 +76,7 @@ export default {
       mobileMenuIsOpen: false,
       links: [
         { label: 'Places to See', to: '/explore' },
-        { label: 'Things to Do', to: '/visit#do' },
+        { label: 'Activities', to: '/visit/do' },
         { label: 'Plan Your Visit', to: '/visit' },
         { label: 'Stories & Poems', to: '/stories' },
         { label: 'Ask Graig', to: '/ask-graig' },

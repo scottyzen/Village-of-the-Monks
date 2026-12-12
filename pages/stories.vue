@@ -15,12 +15,12 @@
           Discover stories and writing inspired by Graiguenamanagh and Tinnahinch.
         </p>
         <div class="stories-list">
-          <article>
-            <h2><NuxtLink to="/thedesertedvillage">The Deserted Village</NuxtLink></h2>
+          <article class="rounded bg-white shadow-md">
+            <h2 class="text-lg text-green-500 font-secondary"><NuxtLink class="underline" to="/thedesertedvillage">The Deserted Village</NuxtLink></h2>
             <p>A poem about Tinnahinch by Eddie Power.</p>
           </article>
-          <article>
-            <h2><NuxtLink to="/ioncewaslostnowimfound">I Once Was Lost – Now I'm Found</NuxtLink></h2>
+          <article class="rounded bg-white shadow-md">
+            <h2 class="text-lg text-green-500 font-secondary"><NuxtLink class="underline" to="/ioncewaslostnowimfound">I Once Was Lost – Now I'm Found</NuxtLink></h2>
             <p>Arminta Wallace writes about discovering Graiguenamanagh.</p>
           </article>
         </div>
@@ -52,23 +52,16 @@ section.stories-masthead {
 }
 .stories-list {
   display: grid;
-  gap: 1rem;
+  gap: 1.5rem;
   margin: 3rem 0 5rem;
 }
 .stories-list article {
-  background: rgba(255, 255, 255, 0.8);
-  border: 1px solid rgba(53, 76, 95, 0.16);
-  border-left: 3px solid #7db070;
-  padding: 1.5rem;
+  padding: 2rem;
 }
 .stories-list h2 {
-  color: #354c5f;
-  font-size: 1.2rem;
-  font-weight: 600;
+  line-height: 1.25;
 }
 .stories-list a {
-  text-decoration: underline;
-  text-decoration-color: #7db070;
   text-underline-offset: 0.2em;
 }
 .stories-list p {

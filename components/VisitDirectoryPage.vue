@@ -11,20 +11,17 @@
           <small>Visit Graig</small>
           {{ section.title }}
         </h1>
-        <p class="mx-auto mt-5 max-w-xl text-center text-lg leading-relaxed text-gray-600">{{ section.summary }}</p>
+        <p class="visit-directory-summary mx-auto mt-5 max-w-xl text-center text-lg leading-relaxed text-gray-600">{{ section.summary }}</p>
         <NuxtLink class="visit-back" to="/visit">Back to Visit Graig</NuxtLink>
 
         <ul class="visit-directory-list">
           <li v-for="entry in section.entries" :key="entry.name">
-            <a v-if="entry.url" :href="entry.url">{{ entry.name }}</a>
-            <span v-else>{{ entry.name }}</span>
+            <h2 class="text-lg text-green-500 font-secondary">
+              <a v-if="entry.url" class="underline" :href="entry.url">{{ entry.name }}</a>
+              <span v-else>{{ entry.name }}</span>
+            </h2>
             <p>{{ entry.detail }}</p>
-            <p v-if="entry.contactLinks" class="visit-directory-contacts">
-              <template v-for="(link, index) in entry.contactLinks">
-                <span v-if="index" :key="link.url + '-separator'" aria-hidden="true"> · </span>
-                <a :key="link.url" :href="link.url">{{ link.label }}</a>
-              </template>
-            </p>
+            <contact-links v-if="entry.contactLinks" :links="entry.contactLinks" />
           </li>
         </ul>
 
@@ -57,6 +54,10 @@ section.masthead.visit-directory-masthead {
   text-decoration: underline;
 }
 
+.visit-directory-summary {
+  text-wrap: balance;
+}
+
 .visit-directory-list {
   border-top: 1px solid rgba(107, 114, 128, 0.3);
   margin-top: 3rem;
@@ -67,13 +68,12 @@ section.masthead.visit-directory-masthead {
   padding: 1.5rem 0;
 }
 
-.visit-directory-list a,
-.visit-directory-list span {
-  color: #354c5f;
-  font-weight: 600;
-  text-decoration: underline;
-  text-decoration-color: rgba(125, 176, 112, 0.8);
-  text-decoration-thickness: 2px;
+.visit-directory-list h2 {
+  line-height: 1.25;
+  text-wrap: balance;
+}
+
+.visit-directory-list h2 a {
   text-underline-offset: 0.2em;
 }
 
@@ -81,10 +81,6 @@ section.masthead.visit-directory-masthead {
   color: #4b5563;
   line-height: 1.55;
   margin-top: 0.35rem;
-}
-
-.visit-directory-list .visit-directory-contacts {
-  font-size: 0.9rem;
-  margin-top: 0.75rem;
+  text-wrap: pretty;
 }
 </style>

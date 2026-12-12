@@ -79,7 +79,7 @@
             leave an email address, it’s only for a reply or follow-up. We’ll ask
             before publishing anything you send.
           </p>
-          <button type="submit" class="rounded bg-yellow-400 px-5 py-3 font-semibold text-yellow-900 hover:bg-yellow-500 focus:outline-none focus:ring-2 focus:ring-green-600 focus:ring-offset-2">
+          <button type="submit" class="button">
             Send to Ask Graig
           </button>
         </form>

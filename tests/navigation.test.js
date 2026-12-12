@@ -6,7 +6,7 @@ const readPage = (route) => fs.readFileSync(path.join("dist", route, "index.html
 const home = readPage("");
 const links = [
   ["/explore", "Places to See"],
-  ["/visit#do", "Things to Do"],
+  ["/visit/do", "Activities"],
   ["/visit", "Plan Your Visit"],
   ["/stories", "Stories & Poems"],
   ["/ask-graig", "Ask Graig"],
@@ -15,6 +15,7 @@ for (const [url, title] of links) {
   assert.ok(home.includes(`href="${url}"`), `Missing navigation link: ${url}`);
   assert.ok(home.includes(title), `Missing navigation label: ${title}`);
 }
+assert.match(home, /<a href="\/visit\/do"[^>]*>\s*Activities\s*<\/a>/, "Activities should link to the top of its directory");
 
 const stories = readPage("stories");
 assert.ok(stories.includes('href="/thedesertedvillage"'));
@@ -38,6 +39,41 @@ for (const [id, title] of [
   assert.ok(directory.includes(title));
   assert.ok(directory.includes('class="visit-directory-list"'));
 }
+
+const stayPreview = visit.match(/<section id="stay"[\s\S]*?<\/section>/)[0];
+const pageHeading = stayPreview.match(/<h1\b[\s\S]*?<\/h1>/);
+assert.ok(pageHeading && pageHeading[0].includes("Visit Graig") && pageHeading[0].includes("Where to stay"));
+assert.strictEqual((visit.match(/<h1\b/g) || []).length, 1, "Visit overview should have one page heading");
+assert.strictEqual((stayPreview.split("<ul")[0].match(/<p\b/g) || []).length, 1, "The first section should have one introduction");
+const stayDirectory = readPage("visit/stay");
+for (const page of [stayPreview, stayDirectory]) {
+  const entries = page.match(/<li\b[\s\S]*?<\/li>/g);
+  for (const [index, name, url] of [
+    [0, "Knockbodly Heights", "https://www.airbnb.ie/rooms/38808033"],
+    [1, "The Stables", "https://www.airbnb.ie/rooms/1655824233565640999"],
+  ]) {
+    assert.ok(entries[index].includes(`href="${url}"`), `Missing or misplaced accommodation: ${name}`);
+    assert.ok(entries[index].includes(name), `Missing accommodation name: ${name}`);
+  }
+}
+const weavers = stayDirectory.match(/<li\b[\s\S]*?<\/li>/g).find((entry) => entry.includes("The Weavers Cottage"));
+assert.ok(weavers && weavers.includes('href="https://www.airbnb.ie/rooms/16075510"'));
+
+function assertContactIcon(page, url, label) {
+  const anchor = page.split(`<a href="${url}"`)[1]?.split("</a>")[0];
+  assert.ok(anchor, `Missing contact link: ${url}`);
+  assert.match(anchor, /<svg\b[^>]*aria-hidden="true"/, `Missing decorative icon: ${url}`);
+  assert.ok(anchor.includes(`aria-label="${label}"`), `Missing accessible contact label: ${label}`);
+  assert.ok(!anchor.includes("<span"), `Unexpected visible contact label: ${label}`);
+}
+
+for (const page of [visit, readPage("visit/stay")]) {
+  assertContactIcon(page, "https://www.facebook.com/profile.php?id=61578089245553", "Facebook");
+  assertContactIcon(page, "https://www.instagram.com/poachers_rest_graiguenamangh/", "Instagram");
+  assertContactIcon(page, "mailto:restingpoacher@gmail.com", "Email");
+}
+assertContactIcon(readPage("visit/do"), "https://www.facebook.com/kilkennylibrary/", "Kilkenny Libraries on Facebook");
+assertContactIcon(readPage("visit/do"), "https://www.instagram.com/kilkennylibrary/", "Kilkenny Libraries on Instagram");
 
 const lane = readPage("pegwashingtonslane");
 assert.ok(lane.includes("Peg Washington"));
