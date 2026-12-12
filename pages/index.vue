@@ -189,28 +189,6 @@ export default {
 .lazybg {
   background: url("../assets/images/lazybg.jpg") repeat !important;
 }
-.title {
-  text-align: center;
-  background: url("https://res.cloudinary.com/odriscolls/image/upload/q_auto,f_auto/v1584304564/section-title-brush-4.png")
-    no-repeat center;
-  background-size: contain;
-  font-size: 2.5rem;
-  line-height: 1;
-  position: relative;
-  padding: 30px 10px 10px;
-  font-family: "rukolaregular";
-  color: #354c5f;
-  & small {
-    font-family: "festivo";
-    font-size: 1rem;
-    position: absolute;
-    top: 0;
-    left: 0;
-    right: 0;
-    line-height: 1;
-    color: rgba(51, 153, 51, 0.75);
-  }
-}
 p {
   @apply text-gray-600;
 }
@@ -221,9 +199,6 @@ p {
 }
 .font-primary {
   font-family: "rukolaregular";
-}
-.font-secondary {
-  font-family: festivo;
 }
 .text-shadow-green {
   text-shadow: 0 1px 3px rgba(39, 97, 39, 0.5);

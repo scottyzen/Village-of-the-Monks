@@ -1,12 +1,4 @@
-import axios from "axios";
-const prismicPages = `https://villageofthemonks.cdn.prismic.io/api/v2/documents/search?q=[[at(document.type,"page")]]&ref=XqWbaRAAACIAWlTC&access_token=${process.env.PRISMICTOKEN}`;
-
-let dynamicRoutes = async () => {
-	const routes = await axios.get(prismicPages).then((res) => {
-			return res.data.results.map(page => `/${page.uid}`);
-	})
-	return routes;
-};
+import products from "./data/products";
 
 export default {
   target: 'static',
@@ -55,8 +47,7 @@ export default {
   ],
   modules: [
     '@nuxtjs/pwa',
-    '@nuxtjs/sitemap',
-    '@nuxtjs/prismic'
+    '@nuxtjs/sitemap'
   ],
   pwa: {
     meta: {
@@ -67,16 +58,12 @@ export default {
       ogImage: false
     }
   },
-  prismic: {
-    endpoint: 'https://villageofthemonks.prismic.io/api/v2',
-    linkResolver: '@/plugins/link-resolver',
-    preview: (process.env.NODE_ENV !== 'production') ? true : false
-  },
   sitemap: {
     hostname: 'https://villageofthemonks.com',
     path: '/sitemap.xml',
     gzip: true,
     trailingSlash: true,
+    routes: [],
     exclude: ['/index_backup']
 },
   pageTransition: {
@@ -84,7 +71,7 @@ export default {
     mode: 'out-in'
   },
   generate: {
-    routes: dynamicRoutes
+    routes: products.map((product) => `/product/${product.uid}`)
   },
   components: true
 }

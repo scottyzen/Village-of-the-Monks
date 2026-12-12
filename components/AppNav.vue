@@ -14,49 +14,56 @@
 
       <!-- Desktop Menu -->
       <nav
-        class="hidden font-medium leading-tight tracking-tight text-gray-900 md:flex"
+        aria-label="Main navigation"
+        class="desktop-navigation hidden font-medium leading-tight tracking-tight text-gray-900 lg:flex"
       >
-        <NuxtLink to="/brandonhill">Brandon Hill</NuxtLink>
-        <NuxtLink to="/duiskeabbey">Duiske Abbey</NuxtLink>
-        <NuxtLink to="/tinnahinchcastle">Tinnahinch Castle</NuxtLink>
-        <NuxtLink to="/riverbarrow">River Barrow</NuxtLink>
+        <NuxtLink v-for="link in links" :key="link.to" :to="link.to" class="whitespace-nowrap">
+          {{ link.label }}
+        </NuxtLink>
       </nav>
 
       <!-- Burger Button -->
-      <div class="md:hidden">
-        <img
+      <div class="lg:hidden">
+        <button
+          ref="menuToggle"
+          type="button"
+          class="block"
+          aria-label="Toggle navigation"
+          :aria-expanded="mobileMenuIsOpen ? 'true' : 'false'"
+          aria-controls="mobile-menu"
           @click="mobileMenuIsOpen = !mobileMenuIsOpen"
-          width="48"
-          alt="menu"
-          src="~/assets/images/menu.svg"
-          style="filter: drop-shadow(0 1px 3px rgba(0, 0, 0, 0.25))"
-        />
+        >
+          <img
+            width="48"
+            alt=""
+            src="~/assets/images/menu.svg"
+            style="filter: drop-shadow(0 1px 3px rgba(0, 0, 0, 0.25))"
+          />
+        </button>
       </div>
 
       <!-- Mobile Menu Dropdown -->
       <transition name="bounce">
-        <div v-if="mobileMenuIsOpen" class="fixed top-0 left-0 w-full p-6">
+        <nav v-show="mobileMenuIsOpen" id="mobile-menu" aria-label="Mobile navigation" class="fixed top-0 left-0 w-full p-6" @keydown.esc.stop="closeMenu">
           <div
             class="relative flex items-center p-4 bg-white rounded-md shadow-md"
           >
-            <img
-              @click="mobileMenuIsOpen = false"
-              width="48"
-              alt="close menu"
-              src="~/assets/images/close.svg"
+            <button
+              type="button"
+              aria-label="Close navigation"
               class="absolute top-0 right-0 m-4"
-            />
-            <div @click="mobileMenuIsOpen = false" class="flex flex-col">
-              <NuxtLink class="p-2" to="/">Home</NuxtLink>
-              <NuxtLink class="p-2" to="/brandonhill">Brandon Hill</NuxtLink>
-              <NuxtLink class="p-2" to="/duiskeabbey">Duiske Abbey</NuxtLink>
-              <NuxtLink class="p-2" to="/tinnahinchcastle"
-                >Tinnahinch Castle</NuxtLink
-              >
-              <NuxtLink class="p-2" to="/riverbarrow">River Barrow</NuxtLink>
+              @click="closeMenu"
+            >
+              <img width="48" alt="" src="~/assets/images/close.svg" />
+            </button>
+            <div class="flex flex-col">
+              <NuxtLink class="p-2" to="/" @click.native="mobileMenuIsOpen = false">Home</NuxtLink>
+              <NuxtLink v-for="link in links" :key="link.to" class="p-2" :to="link.to" @click.native="mobileMenuIsOpen = false">
+                {{ link.label }}
+              </NuxtLink>
             </div>
           </div>
-        </div>
+        </nav>
       </transition>
     </div>
   </div>
@@ -67,7 +74,20 @@ export default {
   data() {
     return {
       mobileMenuIsOpen: false,
+      links: [
+        { label: 'Places to See', to: '/explore' },
+        { label: 'Activities', to: '/visit/do' },
+        { label: 'Plan Your Visit', to: '/visit' },
+        { label: 'Stories & Poems', to: '/stories' },
+        { label: 'Ask Graig', to: '/ask-graig' },
+      ],
     };
+  },
+  methods: {
+    closeMenu() {
+      this.mobileMenuIsOpen = false;
+      this.$nextTick(() => this.$refs.menuToggle.focus());
+    },
   },
 };
 </script>
@@ -88,13 +108,18 @@ export default {
     text-shadow: 0 1px 5px rgba(0, 0, 0, 0.25);
   }
 }
-nav {
+.desktop-navigation {
   background: url("https://res.cloudinary.com/odriscolls/image/upload/q_auto,f_auto/v1584304562/nav-bg.png");
   background-size: 100% 100%;
-  padding: 10px 0 12px 56px;
-  min-width: 600px;
-  justify-content: space-evenly;
-  font-size: 16px;
+  padding: 10px 26px 12px 52px;
+  gap: 20px;
+  font-size: 15px;
+}
+
+.desktop-navigation a:hover,
+.desktop-navigation a:focus-visible {
+  text-decoration: underline;
+  text-underline-offset: 0.25em;
 }
 
 .bounce-enter-active {

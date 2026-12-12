@@ -21,18 +21,13 @@
           Tinnahinch Castle
         </NuxtLink>
         <NuxtLink class="text-sm text-gray-400" to="/riverbarrow">River Barrow</NuxtLink>
-        <!-- Get the rest of the pages from Prismic -->
-        <NuxtLink
-          class="text-sm text-gray-400"
-          :to="`/${page.uid}`"
-          v-for="page in this.$store.state.pages"
-          :key="page.id"
-          >{{ page.data.title[0].text }}</NuxtLink
-        >
+        <NuxtLink class="text-sm text-gray-400" to="/pegwashingtonslane">Peg Washington's Lane</NuxtLink>
       </div>
 
       <div class="flex flex-col mt-8 mr-10 md:mt-0">
-        <div class="mb-2 text-lg font-secondary">Poems and Articles</div>
+        <div class="mb-2 text-lg font-secondary">
+          <NuxtLink to="/stories">Stories &amp; Poems</NuxtLink>
+        </div>
 
         <NuxtLink class="text-sm text-gray-400" to="/thedesertedvillage"
           >The Deserted Village</NuxtLink
@@ -44,6 +39,7 @@
 
       <div class="flex flex-col mt-8 md:mt-0">
         <div class="mb-2 text-lg font-secondary">Community Links</div>
+        <NuxtLink class="text-sm text-gray-400" to="/ask-graig">Ask Graig</NuxtLink>
         <a
           href="https://www.facebook.com/profile.php?id=100007286447440&fref=ts"
           class="text-sm text-gray-400"
@@ -137,14 +133,6 @@
     </div>
   </div>
 </template>
-
-<script>
-export default {
-  created() {
-    this.$store.dispatch('getPages');
-  },
-};
-</script>
 
 <style lang="postcss">
 #footer {

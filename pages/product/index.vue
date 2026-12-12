@@ -23,14 +23,6 @@
 import { pageSeo } from "@/utils/seo";
 
 export default {
-  async asyncData({ $prismic }) {
-    const posts = await $prismic.api.query(
-      $prismic.predicates.at("document.type", "product")
-    );
-    return {
-      posts: posts.results,
-    };
-  },
   head: pageSeo({
     title: "Blog",
     meta: [{
