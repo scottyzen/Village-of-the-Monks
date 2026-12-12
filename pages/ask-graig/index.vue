@@ -16,6 +16,7 @@
         </p>
 
         <form
+          id="ask-graig-form"
           class="ask-graig-form mt-10 space-y-6"
           aria-label="Ask Graig"
           name="ask-graig"
@@ -31,15 +32,16 @@
           <div>
             <label for="ask-topic" class="block mb-2 text-lg font-semibold">What’s on your mind?</label>
             <p id="ask-topic-note" class="mb-2 text-sm text-gray-600">Choose the closest fit — it helps us understand your message.</p>
-            <select id="ask-topic" name="topic" class="w-full rounded border-2 border-gray-400 bg-white px-3 py-3 text-base leading-normal" aria-describedby="ask-topic-note" required>
+            <select id="ask-topic" v-model="topic" name="topic" class="w-full rounded border-2 border-gray-400 bg-white px-3 py-3 text-base leading-normal" aria-describedby="ask-topic-note" required>
               <option value="">Choose one</option>
               <option value="question">Ask a question</option>
               <option value="memory">Share a memory</option>
               <option value="photo-lead">Tell us about an old photo</option>
+              <option value="business-listing">Add or update a business listing</option>
             </select>
           </div>
           <div>
-            <label for="ask-message" class="block mb-2 text-lg font-semibold">Your question or story</label>
+            <label for="ask-message" class="block mb-2 text-lg font-semibold">Your message</label>
             <textarea
               id="ask-message"
               name="message"
@@ -50,7 +52,13 @@
               required
             ></textarea>
             <p id="ask-message-note" class="mt-2 text-sm text-gray-600">
-              For a photo, tell us what it shows and roughly when it was taken.
+              <template v-if="topic === 'business-listing'">
+                Include the business name, where it is and a public website or social link if you have one.
+                If it’s already listed, tell us what needs updating.
+              </template>
+              <template v-else>
+                For a photo, tell us what it shows and roughly when it was taken.
+              </template>
               Please leave out private details about other people.
             </p>
           </div>
@@ -94,6 +102,14 @@
 
 <script>
 export default {
+  data() {
+    return { topic: '' };
+  },
+  mounted() {
+    if (this.$route.query.topic === 'business-listing') {
+      this.topic = 'business-listing';
+    }
+  },
   head() {
     return {
       title: 'Ask Graig | Village of the Monks',

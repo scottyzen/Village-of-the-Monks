@@ -27,6 +27,11 @@
             </p>
           </li>
         </ul>
+
+        <p class="mt-8 text-sm text-gray-600">
+          Missing a local business or spotted something out of date?
+          <NuxtLink class="underline" to="/ask-graig?topic=business-listing#ask-graig-form">Let us know</NuxtLink>.
+        </p>
       </div>
     </main>
   </div>
