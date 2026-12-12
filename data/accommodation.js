@@ -1,6 +1,14 @@
 export default [
-  { name: 'Knockbodly Heights', url: 'https://www.airbnb.ie/rooms/38808033', detail: 'Five-bedroom farmhouse near Graig, at the foot of Brandon Hill.' },
-  { name: 'The Stables', url: 'https://www.airbnb.ie/rooms/1655824233565640999', detail: 'One-bedroom converted stable in the Barrow Valley hills, near Graig.' },
+  {
+    name: 'Knockbodly Heights',
+    detail: 'Five-bedroom farmhouse near Graig, at the foot of Brandon Hill.',
+    contactLinks: [{ label: 'View on Airbnb', url: 'https://www.airbnb.ie/rooms/38808033' }],
+  },
+  {
+    name: 'The Stables',
+    detail: 'One-bedroom converted stable in the Barrow Valley hills, near Graig.',
+    contactLinks: [{ label: 'View on Airbnb', url: 'https://www.airbnb.ie/rooms/1655824233565640999' }],
+  },
   {
     name: 'The Poachers Rest',
     detail: 'Self-catering accommodation at Turf Market in Graig.',
@@ -19,14 +27,49 @@ export default [
       { label: 'Facebook', url: 'https://www.facebook.com/Waterside-Guesthouse-234902169897464/' },
     ],
   },
-  { name: 'Abbey View', url: 'https://www.airbnb.com/rooms/23324118', detail: 'Holiday apartment in central Graig.' },
+  {
+    name: 'Abbey View',
+    detail: 'Holiday apartment in central Graig.',
+    contactLinks: [{ label: 'View on Airbnb', url: 'https://www.airbnb.com/rooms/23324118' }],
+  },
   { name: 'Barrow Valley Motorhome Aire', url: 'https://barrowvalleyactivitieshub.ie/', detail: 'Motorhome stopover at Old Dock in Graig. Check the operator for current facilities.' },
   { name: 'Barrow View Apartment', url: 'https://www.booking.com/hotel/ie/barrow-view-apartment.html', detail: 'Holiday apartment on the Quay in Graig.' },
-  { name: 'Barrow View – Riverside Escape', url: 'https://www.airbnb.ie/rooms/1512905554386376447', detail: 'Holiday house on the Carlow side, towards St Mullins.' },
+  {
+    name: 'Barrow View – Riverside Escape',
+    detail: 'Holiday house on the Carlow side, towards St Mullins.',
+    contactLinks: [{ label: 'View on Airbnb', url: 'https://www.airbnb.ie/rooms/1512905554386376447' }],
+  },
+  {
+    name: 'Blackrock Holiday Home',
+    detail: 'Three-bedroom self-catering house in Graiguenamanagh.',
+    contactLinks: [{ label: 'View on Airbnb', url: 'https://www.airbnb.com/rooms/647815015669076390' }],
+  },
   { name: 'Brandon Hill Camping & Glamping', url: 'https://www.facebook.com/brandoncamping/', detail: 'Camping and glamping on the Graig outskirts. Check the next season before travelling.' },
-  { name: 'Brandondale', url: 'https://www.airbnb.ie/rooms/22525900', detail: 'Self-catering guest suite in Graig.' },
-  { name: 'Cheerful townhouse overlooking River Barrow', url: 'https://www.airbnb.ie/rooms/654749857470538250', detail: 'Holiday townhouse in Graig or Tinnahinch.' },
-  { name: 'Cosy apartment in Graiguenamanagh', url: 'https://www.airbnb.ie/rooms/24549080', detail: 'Holiday apartment in Graig.' },
+  {
+    name: 'Brandondale',
+    detail: 'Self-catering guest suite in Graig.',
+    contactLinks: [{ label: 'View on Airbnb', url: 'https://www.airbnb.ie/rooms/22525900' }],
+  },
+  {
+    name: 'Cheerful townhouse overlooking River Barrow',
+    detail: 'Holiday townhouse in Graig or Tinnahinch.',
+    contactLinks: [{ label: 'View on Airbnb', url: 'https://www.airbnb.ie/rooms/654749857470538250' }],
+  },
+  {
+    name: 'The Coach House',
+    detail: 'Three-bedroom holiday home within walking distance of town.',
+    contactLinks: [{ label: 'View on Airbnb', url: 'https://www.airbnb.com/rooms/1113690837684144972' }],
+  },
+  {
+    name: 'Cosy apartment in Graiguenamanagh',
+    detail: 'Holiday apartment in Graig.',
+    contactLinks: [{ label: 'View on Airbnb', url: 'https://www.airbnb.ie/rooms/24549080' }],
+  },
+  {
+    name: 'Graiguenamanagh Farm Stay',
+    detail: 'Self-catering on a working farm about a kilometre outside town.',
+    contactLinks: [{ label: 'View on Airbnb', url: 'https://www.airbnb.com/rooms/909178424962136011' }],
+  },
   {
     name: 'Killvarra B&B',
     url: 'https://killvarra.com/',
@@ -44,11 +87,32 @@ export default [
     contactLinks: [
       { label: 'Email', url: 'mailto:info@mountbrandoncottages.com' },
       { label: 'Facebook', url: 'https://www.facebook.com/Mountbrandoncottages' },
+      { label: 'View on Airbnb', url: 'https://www.airbnb.com/rooms/2449849' },
     ],
   },
-  { name: 'Nancy’s', url: 'https://www.airbnb.ie/rooms/1545123081551621096', detail: 'Holiday townhouse in the Fairview area of Graig.' },
-  { name: 'Riverview Apartment', url: 'https://www.airbnb.com/rooms/1339907290752133562', detail: 'Two-bedroom holiday apartment in Graig.' },
-  { name: 'Silair', url: 'https://www.airbnb.ie/rooms/1384690369005318638', detail: 'Self-catering house in Graig.' },
-  { name: 'The Weavers Cottage', url: 'https://www.airbnb.ie/rooms/16075510', detail: 'Restored three-bedroom town house in central Graig.' },
-  { name: 'Weir View Apartment', url: 'https://www.airbnb.ie/rooms/1121040844619586664', detail: 'Riverfront holiday apartment in Graig or Tinnahinch.' },
+  {
+    name: 'Nancy’s',
+    detail: 'Holiday townhouse in the Fairview area of Graig.',
+    contactLinks: [{ label: 'View on Airbnb', url: 'https://www.airbnb.ie/rooms/1545123081551621096' }],
+  },
+  {
+    name: 'Riverview Apartment',
+    detail: 'Two-bedroom holiday apartment in Graig.',
+    contactLinks: [{ label: 'View on Airbnb', url: 'https://www.airbnb.com/rooms/1339907290752133562' }],
+  },
+  {
+    name: 'Silair',
+    detail: 'Self-catering house in Graig.',
+    contactLinks: [{ label: 'View on Airbnb', url: 'https://www.airbnb.ie/rooms/1384690369005318638' }],
+  },
+  {
+    name: 'The Weavers Cottage',
+    detail: 'Restored three-bedroom town house in central Graig.',
+    contactLinks: [{ label: 'View on Airbnb', url: 'https://www.airbnb.ie/rooms/16075510' }],
+  },
+  {
+    name: 'Weir View Apartment',
+    detail: 'Riverfront holiday apartment in Graig or Tinnahinch.',
+    contactLinks: [{ label: 'View on Airbnb', url: 'https://www.airbnb.ie/rooms/1121040844619586664' }],
+  },
 ];
