@@ -1,7 +1,6 @@
 <template>
   <div>
     <app-masthead
-      class="visit-masthead"
       featuredImage="https://res.cloudinary.com/odriscolls/image/upload/q_auto,f_auto/v1584304561/main-header-large.jpg"
       imageAlt="Graiguenamanagh beside the River Barrow"
     />
@@ -42,10 +41,6 @@ export default {
 </script>
 
 <style scoped>
-section.masthead.visit-masthead {
-  height: clamp(22rem, 52vh, 32rem);
-}
-
 .visit-categories {
   margin: 2rem auto 4rem;
 }

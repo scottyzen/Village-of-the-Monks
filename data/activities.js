@@ -37,8 +37,8 @@ export default [
   },
   { name: 'Barrow Valley Activities Hub', url: 'https://barrowvalleyactivitieshub.ie/', detail: 'Community outdoor base and trailhead at Old Dock in Graig.' },
   { name: 'Barrow Way to St Mullins', url: 'https://www.sportireland.ie/sites/default/files/media/maps/BARW%20-%20Map%2012%20Graiguenamanagh%20to%20St.Mullins.pdf', detail: 'Towpath route from town to St Mullins. Check path notices before setting out.' },
-  { name: 'Brandon Hill Loop', url: 'https://www.sportireland.ie/outdoors/walking/trails/brandon-hill-loop', detail: 'Signed hillwalk starting at the Outdoor Hub.' },
-  { name: 'Duiske Abbey', url: 'https://www.discoverireland.ie/kilkenny/duiske-abbey', detail: 'Historic abbey and active church in Graig town centre.' },
+  { name: 'Brandon Hill Loop', url: '/brandonhill', detail: 'Signed hillwalk starting at the Outdoor Hub.' },
+  { name: 'Duiske Abbey', url: '/duiskeabbey', detail: 'Historic abbey and active church in Graig town centre.' },
   {
     name: 'Duiske Glass',
     url: 'https://duiskeglasskilkenny.ie/',
@@ -98,7 +98,7 @@ export default [
     ],
   },
   { name: 'Tinnakeenly Leathers', url: 'https://tinnakeenlyleathers.com/', detail: 'Leather workshop and factory shop in Graig. Check the operator for visitor details.' },
-  { name: 'Tinnahinch Castle and lock', url: 'https://consult.carlow.ie/ga/consultation/graiguenamanagh-tinnahinch-draft-joint-local-area-plan/chapter/02-graiguenamanagh-tinnahinch-context', detail: 'Castle ruins and navigation lock on the Tinnahinch bank. The ruin is not open for entry.' },
+  { name: 'Tinnahinch Castle and lock', url: '/tinnahinchcastle', detail: 'Castle ruins and navigation lock on the Tinnahinch bank. The ruin is not open for entry.' },
   {
     name: 'Town of Books',
     url: 'https://graiguenamanaghtownofbooks.ie/',

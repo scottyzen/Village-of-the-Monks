@@ -1,5 +1,5 @@
 <template>
-  <section class="masthead">
+  <section class="masthead" :class="{ 'masthead--hero': hero }">
     <img v-if="featuredImage" class="masthead-image" :src="featuredImage" :alt="imageAlt" />
     <div class="brush-stroke"></div>
   </section>
@@ -9,7 +9,8 @@
 export default {
   props: {
     featuredImage: { type: String, default: "" },
-    imageAlt: { type: String, default: "" }
+    imageAlt: { type: String, default: "" },
+    hero: { type: Boolean, default: false }
   }
 };
 </script>
@@ -17,9 +18,13 @@ export default {
 <style scoped>
 section.masthead {
   width: 100%;
-  height: 75vh;
+  height: clamp(22rem, 52vh, 32rem);
   position: relative;
   z-index: -1;
+}
+
+section.masthead--hero {
+  height: 75vh;
 }
 
 .masthead-image {
@@ -28,12 +33,6 @@ section.masthead {
   height: 100%;
   object-fit: cover;
   object-position: center;
-}
-
-@media screen and (min-width: 768px) {
-  section.masthead {
-    max-height: 60vw;
-  }
 }
 
 .brush-stroke {
@@ -47,9 +46,9 @@ section.masthead {
 }
 
 @media (min-width: 768px) {
-  section.masthead {
-    width: 100%;
+  section.masthead--hero {
     height: 95vh;
+    max-height: 60vw;
   }
 }
 </style>

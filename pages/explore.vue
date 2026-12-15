@@ -1,7 +1,6 @@
 <template>
   <div>
     <app-masthead
-      class="explore-masthead"
       featuredImage="https://res.cloudinary.com/odriscolls/image/upload/q_auto,f_auto/v1584304554/graig-air_x2.jpg"
       imageAlt="Aerial view of Graiguenamanagh and Tinnahinch on the River Barrow"
     />
@@ -81,10 +80,6 @@ export default {
 </script>
 
 <style scoped>
-section.explore-masthead {
-  height: clamp(22rem, 52vh, 32rem);
-}
-
 .explore-sights {
   margin-top: 3rem;
 }

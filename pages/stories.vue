@@ -1,7 +1,6 @@
 <template>
   <div>
     <app-masthead
-      class="stories-masthead"
       featuredImage="https://res.cloudinary.com/odriscolls/image/upload/q_auto,f_auto/v1584304563/river-barrow-header-large.jpg"
       imageAlt="The River Barrow"
     />
@@ -47,9 +46,6 @@ export default {
 </script>
 
 <style scoped>
-section.stories-masthead {
-  height: clamp(22rem, 52vh, 32rem);
-}
 .stories-list {
   display: grid;
   gap: 1.5rem;

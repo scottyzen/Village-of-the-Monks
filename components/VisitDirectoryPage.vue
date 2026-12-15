@@ -1,7 +1,6 @@
 <template>
   <div>
     <app-masthead
-      class="visit-directory-masthead"
       featuredImage="https://res.cloudinary.com/odriscolls/image/upload/q_auto,f_auto/v1584304561/main-header-large.jpg"
       imageAlt="Graiguenamanagh beside the River Barrow"
     />
@@ -19,7 +18,8 @@
         <ul class="visit-listings">
           <li v-for="entry in section.entries" :key="entry.name" class="visit-listing">
             <h2 class="visit-listing-title">
-              <a v-if="entry.url" class="underline" :href="entry.url">{{ entry.name }}</a>
+              <NuxtLink v-if="entry.url && entry.url.charAt(0) === '/'" class="underline" :to="entry.url">{{ entry.name }}</NuxtLink>
+              <a v-else-if="entry.url" class="underline" :href="entry.url">{{ entry.name }}</a>
               <span v-else>{{ entry.name }}</span>
             </h2>
             <p class="visit-listing-detail">{{ entry.detail }}</p>
@@ -43,9 +43,3 @@ export default {
   },
 };
 </script>
-
-<style scoped>
-section.masthead.visit-directory-masthead {
-  height: clamp(22rem, 52vh, 32rem);
-}
-</style>

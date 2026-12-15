@@ -2,6 +2,7 @@
   <transition name="layout" mode="out-in">
     <div>
       <app-masthead
+        hero
         featuredImage="https://res.cloudinary.com/odriscolls/image/upload/q_auto,f_auto/v1584304561/main-header-large.jpg"
         imageAlt="Graiguenamanagh and the River Barrow"
       ></app-masthead>
