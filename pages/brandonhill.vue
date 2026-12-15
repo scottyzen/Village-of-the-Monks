@@ -2,7 +2,7 @@
   <div>
     <app-masthead
       featuredImage="https://res.cloudinary.com/odriscolls/image/upload/q_auto,f_auto/v1584304556/brandon-header-large.jpg"
-      imageAlt="Brandon Hill"
+      imageAlt="Brandon Hill near Graiguenamanagh in County Kilkenny"
     ></app-masthead>
     <div class="container">
       <div class="flex flex-wrap justify-between">
@@ -33,7 +33,7 @@
         <div class="w-full mt-8 md:w-9/20 md:-mt-32">
           <img
             src="https://res.cloudinary.com/odriscolls/image/upload/q_auto,f_auto/v1584304552/first-cross.jpg"
-            alt="One of the first crosses being erected on Brandon Hill"
+            alt="An early stone cross being erected on Brandon Hill in County Kilkenny"
           />
         </div>
       </div>
@@ -41,7 +41,7 @@
     <img
       src="https://res.cloudinary.com/odriscolls/image/upload/q_auto,f_auto/v1584304553/brandon-full-width.png"
       class="hidden object-cover object-center w-full md:block"
-      alt="Historical view of a cross being erected on Brandon Hill"
+      alt="Historical illustration of a cross being erected on Brandon Hill in County Kilkenny"
     />
     <div id="trail-details" class="container mt-12 md:my-4">
       <div class="flex flex-wrap justify-between">

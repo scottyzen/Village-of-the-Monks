@@ -2,6 +2,7 @@
   <div>
     <app-masthead
       featuredImage="https://res.cloudinary.com/odriscolls/image/upload/q_auto,f_auto/v1584304567/tinnahinch-castle-header-large.jpg"
+      imageAlt="Tinnahinch Castle beside the River Barrow"
     ></app-masthead>
     <div class="container">
       <div class="flex flex-wrap justify-center">

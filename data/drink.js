@@ -29,7 +29,7 @@ export default [
       credit: 'Eirian Evans / Geograph',
       license: 'https://creativecommons.org/licenses/by-sa/2.0/',
       date: '2013-08-29',
-      alt: 'Street-facing exterior of T O’Shea’s Bar in Graiguenamanagh',
+      alt: 'Exterior of T O’Shea’s Bar on High Street in Graiguenamanagh',
     },
   },
 ];

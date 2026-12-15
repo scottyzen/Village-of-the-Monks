@@ -12,7 +12,7 @@
           <p>With its remarkable combination of mountain views, lush rolling hills, forest and river valleys, Graignamanagh offers nature lovers a plentiful feast as well as countless amenities for those keen on outdoor activities. Add to these the rich heritage of historical monuments and an abundance of leisure facilities and Graiguenamanagh presents itself as an enormously attractive venue for tourists.</p>
         </div>
         <div class="w-5/12 -mt-32">
-          <img src="~/assets/images/graig-air_x2.jpg" alt />
+          <img src="~/assets/images/graig-air_x2.jpg" alt="Aerial view of Graiguenamanagh and Tinnahinch on opposite banks of the River Barrow" />
         </div>
       </div>
     </div>

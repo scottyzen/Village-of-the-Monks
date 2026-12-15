@@ -32,7 +32,7 @@
             <img
               class="shadow-lg"
               loading="lazy"
-              alt="Aerial view of Graiguenamanagh and Tinnahinch"
+              alt="Aerial view of Graiguenamanagh and Tinnahinch on opposite banks of the River Barrow"
               v-if="width > 768 || scrollPos > 500"
               src="https://res.cloudinary.com/odriscolls/image/upload/q_auto,f_auto/v1584304554/graig-air_x2.jpg"
             />

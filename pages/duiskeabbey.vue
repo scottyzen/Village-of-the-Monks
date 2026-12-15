@@ -2,7 +2,7 @@
   <div>
     <app-masthead
       featuredImage="https://res.cloudinary.com/odriscolls/image/upload/q_auto,f_auto/v1584304548/duiske-abbey-header-large.jpg"
-      imageAlt="Duiske Abbey"></app-masthead>
+      imageAlt="Duiske Abbey, a medieval Cistercian church in Graiguenamanagh"></app-masthead>
     <div class="container">
       <div class="flex flex-wrap justify-between">
         <div class="w-full tracking-tight text-gray-600 md:w-5/12">
@@ -31,13 +31,13 @@
           <img
             class="hidden w-full md:block"
             src="https://res.cloudinary.com/odriscolls/image/upload/q_auto,f_auto/v1584304556/duiske-abbey-bell.png"
-            alt="Drawing of the clock and bell of the Duskie Abbey" />
+            alt="Drawing of the clock and bell tower at Duiske Abbey in Graiguenamanagh" />
         </div>
         <div class="w-full tracking-tight text-gray-600 md:w-1/2 md:-mt-32">
           <img
             src="https://res.cloudinary.com/odriscolls/image/upload/q_auto,f_auto/v1584304548/duiske-abbey-inside_x2.jpg"
             class="my-4 mobile-dont-move md:my-0"
-            alt="The roof of Duiske Abbey from the inside"
+            alt="Interior roof and vaulted stone ceiling of Duiske Abbey in Graiguenamanagh"
             :style="{ transform: `translate3D(0, ${scrollPos * 0.05}px, 0)` }" />
           <h2 class="title md:mt-24">A Brief History</h2>
           <p class="mb-2">

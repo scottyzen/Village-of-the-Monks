@@ -42,7 +42,7 @@
         <div class="w-full md:w-9/20 md:-mt-32">
           <img
             src="https://res.cloudinary.com/odriscolls/image/upload/q_auto,f_auto/v1584304554/graig-air_x2.jpg"
-            alt="A view of the River Barrow with Graiguenamanagh and Tinniahinch on either side"
+            alt="Aerial view of Graiguenamanagh and Tinnahinch on opposite banks of the River Barrow"
             class="my-12 md:mb-16" />
           <p>
             It is a bustling river with a wealth of activities for visitors to enjoy — from walking
@@ -79,7 +79,7 @@
     <div class="container">
       <img
         src="https://res.cloudinary.com/odriscolls/image/upload/v1584304558/bridge-line-art.png"
-        alt="Digital drawing of the Graignamangh bridge by Scott Kennedy"
+        alt="Illustration of Graiguenamanagh Bridge over the River Barrow"
         class="my-16 origin-top-right transform scale-110" />
 
       <div class="flex flex-wrap justify-between">

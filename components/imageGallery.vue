@@ -22,7 +22,7 @@
           @click="openImageOn(i)"
           class="w-full h-full object-cover cursor-pointer"
           :src="image.secure_url"
-          alt=""
+          :alt="`Photo from the ${name} gallery`"
         />
       </li>
     </ul>

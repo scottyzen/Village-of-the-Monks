@@ -23,7 +23,7 @@ export default [
       credit: 'Kevin Higgins / Geograph',
       license: 'https://creativecommons.org/licenses/by-sa/2.0/',
       date: '2017',
-      alt: 'Exterior of the historic mill at Cushendale',
+      alt: 'Exterior of the historic Cushendale Woollen Mills in Graiguenamanagh',
     },
   },
   {

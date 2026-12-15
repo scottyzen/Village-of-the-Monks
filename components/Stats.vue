@@ -2,7 +2,7 @@
 	<div class="flex flex-col justify-between p-5 text-yellow-900 rounded-sm shadow-lg bg-yellow">
 		<div class="flex items-center h-24">
 			<div class="w-1/4 text-center">
-				<img class="mx-auto stat-icon" src="~/assets/images/cloudy-outline.svg" alt="Weather Icon for Graignamanagh" />
+				<img class="mx-auto stat-icon" src="~/assets/images/cloudy-outline.svg" alt="" />
 			</div>
 			<div>
 				<p class="text-lg font-medium tracking-wide stat-info">{{ tempature }}°C</p>
@@ -11,7 +11,7 @@
 		</div>
 		<div class="flex items-center h-24">
 			<div class="w-1/4 text-center">
-				<img class="mx-auto stat-icon" src="~/assets/images/people-outline.svg" alt="Population of Graignamanagh" />
+				<img class="mx-auto stat-icon" src="~/assets/images/people-outline.svg" alt="" />
 			</div>
 			<div>
 				<p class="text-lg font-medium tracking-wide stat-info">1,543</p>
@@ -20,7 +20,7 @@
 		</div>
 		<div class="flex items-center h-24">
 			<div class="w-1/4 text-center">
-				<img class="mx-auto stat-icon" src="~/assets/images/locate-outline.svg" alt="Location of Graignamanagh" />
+				<img class="mx-auto stat-icon" src="~/assets/images/locate-outline.svg" alt="" />
 			</div>
 			<div>
 				<p class="text-lg font-medium tracking-wide stat-info">52.543925 -6.957807</p>

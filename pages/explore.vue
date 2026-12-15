@@ -2,7 +2,7 @@
   <div>
     <app-masthead
       :featuredImage="image"
-      imageAlt="The River Barrow near Graiguenamanagh"
+      imageAlt="The River Barrow beside Graiguenamanagh and Tinnahinch"
     />
 
     <main class="container">

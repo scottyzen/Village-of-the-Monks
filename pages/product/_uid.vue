@@ -1,6 +1,6 @@
 <template>
   <div>
-    <app-masthead :featuredImage="product.image" :imageAlt="product.title"></app-masthead>
+    <app-masthead :featuredImage="product.image" :imageAlt="product.alt"></app-masthead>
     <div class="container">
       <div class="mb-8">
         <h1 class="title">{{ product.title }}</h1>
@@ -20,7 +20,7 @@
             <img
               class="product-image inline border-8 border-white shadow"
               :src="product.image"
-              :alt="product.title"
+              :alt="product.alt"
             />
           </div>
         </div>

@@ -2,6 +2,7 @@
   <div>
     <app-masthead
       featuredImage="https://res.cloudinary.com/odriscolls/image/upload/q_auto,f_auto/v1584304561/main-header-large.jpg"
+      imageAlt="Graiguenamanagh beside the River Barrow"
     />
     <main class="container">
       <div class="mx-auto max-w-xl">

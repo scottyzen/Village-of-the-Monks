@@ -2,6 +2,7 @@
   <div>
     <app-masthead
       featuredImage="https://res.cloudinary.com/odriscolls/image/upload/q_auto,f_auto/v1584304556/brandon-header-large.jpg"
+      imageAlt="Brandon Hill near Graiguenamanagh in County Kilkenny"
     ></app-masthead>
     <div class="container">
       <div class="flex">

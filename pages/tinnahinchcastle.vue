@@ -2,7 +2,7 @@
   <div>
     <app-masthead
       featuredImage="https://res.cloudinary.com/odriscolls/image/upload/q_auto,f_auto/v1584304567/tinnahinch-castle-header-large.jpg"
-      imageAlt="Tinnahinch Castle"
+      imageAlt="Ruins of Tinnahinch Castle beside the River Barrow"
     ></app-masthead>
     <div class="container">
       <div class="flex flex-wrap justify-between">
@@ -25,7 +25,7 @@
         <div class="w-full mt-4 md:w-5/12 md:-mt-32">
           <img
             src="https://res.cloudinary.com/odriscolls/image/upload/q_auto,f_auto/v1584304566/tinnahinch-castle-sketch_x2.jpg"
-            alt="An old drawing of Tinnahinch Castle"
+            alt="Historical illustration of Tinnahinch Castle in Graiguenamanagh"
           />
         </div>
       </div>
