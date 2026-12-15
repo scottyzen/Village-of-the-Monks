@@ -13,8 +13,8 @@ export default [
     name: 'The Poachers Rest',
     detail: 'Self-catering accommodation at Turf Market in Graig.',
     contactLinks: [
-      { label: 'Facebook', url: 'https://www.facebook.com/profile.php?id=61578089245553' },
       { label: 'Instagram', url: 'https://www.instagram.com/poachers_rest_graiguenamangh/' },
+      { label: 'Facebook', url: 'https://www.facebook.com/profile.php?id=61578089245553' },
       { label: 'Email', url: 'mailto:restingpoacher@gmail.com' },
     ],
   },

@@ -135,6 +135,80 @@ body {
   outline-offset: 3px;
 }
 
+/* Visit Graig directory: shared page and listing rhythm. */
+.visit-page {
+  padding-bottom: 4rem;
+}
+
+.visit-page-intro {
+  margin: 2.5rem auto 4rem;
+  text-align: center;
+}
+
+.visit-page-summary {
+  color: #4b5563;
+  font-size: 1rem;
+  line-height: 1.6;
+  margin: 1rem auto 0;
+  max-width: 38rem;
+  text-wrap: balance;
+}
+
+.visit-page-back {
+  margin-top: 1.75rem;
+}
+
+.visit-listings {
+  display: grid;
+  gap: 2.5rem;
+  margin: 0;
+  text-align: left;
+}
+
+.visit-listing {
+  min-width: 0;
+}
+
+.visit-listing-title {
+  color: #10b981;
+  font-family: "festivo";
+  font-size: 1.05rem;
+  line-height: 1.2;
+  text-wrap: balance;
+}
+
+.visit-listing-title a {
+  text-decoration-thickness: 2px;
+  text-underline-offset: 0.2em;
+}
+
+.visit-listing-detail {
+  color: #4b5563;
+  font-size: 0.9rem;
+  line-height: 1.55;
+  margin-top: 0.45rem;
+  text-wrap: pretty;
+}
+
+.visit-page-note {
+  color: #4b5563;
+  font-size: 0.85rem;
+  line-height: 1.5;
+  margin-top: 4rem;
+  text-align: center;
+}
+
+@media (min-width: 768px) {
+  .visit-listings {
+    gap: 3rem 4rem;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .visit-category-entries {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
 .fade-leave-active {
   animation: fadeout 600ms ease-in-out;
 }

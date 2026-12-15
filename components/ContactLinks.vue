@@ -8,7 +8,11 @@
       :class="{ 'contact-link--icon': iconFor(link.url) }"
       class="contact-link"
     >
-      <svg v-if="iconFor(link.url) === 'facebook'" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+      <svg v-if="iconFor(link.url) === 'airbnb'" viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M12 3.5c-1.6 0-2.8 1.3-3.8 3.3L4.1 15c-1 2 .4 4.3 2.7 4.3 1.1 0 2.1-.5 2.8-1.4l2.4-3 2.4 3c.7.9 1.7 1.4 2.8 1.4 2.3 0 3.7-2.3 2.7-4.3l-4.1-8.2c-1-2-2.2-3.3-3.8-3.3Z" />
+        <circle cx="12" cy="12.3" r="2.2" />
+      </svg>
+      <svg v-else-if="iconFor(link.url) === 'facebook'" viewBox="6 2 12 20" aria-hidden="true" focusable="false">
         <path d="M14 21v-8h3l.5-3H14V8c0-1 .4-1.5 1.6-1.5H18V3.4c-.5-.1-1.5-.2-2.6-.2-2.7 0-4.4 1.6-4.4 4.5V10H8v3h3v8z" fill="currentColor" />
       </svg>
       <svg v-else-if="iconFor(link.url) === 'instagram'" viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.8">
@@ -21,6 +25,7 @@
         <path d="m4 7 8 6 8-6" />
       </svg>
       <span v-if="!iconFor(link.url)">{{ link.label }}</span>
+      <span v-else class="contact-tooltip" aria-hidden="true">{{ link.label }}</span>
     </a>
   </div>
 </template>
@@ -33,6 +38,7 @@ export default {
   methods: {
     iconFor(url) {
       if (/^mailto:/i.test(url)) return 'email';
+      if (/^https?:\/\/(?:www\.)?airbnb\.(?:ie|com)(?:[/:?#]|$)/i.test(url)) return 'airbnb';
       if (/^https?:\/\/(?:www\.|m\.)?facebook\.com(?:[/:?#]|$)/i.test(url)) return 'facebook';
       if (/^https?:\/\/(?:www\.)?instagram\.com(?:[/:?#]|$)/i.test(url)) return 'instagram';
       return null;
@@ -43,10 +49,11 @@ export default {
 
 <style scoped>
 .contact-links {
+  align-items: center;
   display: flex;
   flex-wrap: wrap;
-  gap: 0.5rem;
-  margin-top: 0.9rem;
+  gap: 0.65rem;
+  margin-top: 0.65rem;
 }
 .contact-link {
   align-items: center;
@@ -63,14 +70,51 @@ export default {
 }
 .contact-link svg {
   flex: none;
-  height: 1.3rem;
-  width: 1.3rem;
+  height: 1.25rem;
+  width: 1.25rem;
 }
 .contact-link--icon {
-  height: 2.5rem;
-  justify-content: center;
+  position: relative;
   text-decoration: none;
-  width: 2.5rem;
+}
+
+.contact-tooltip {
+  background: #17212b;
+  border-radius: 0.4rem;
+  bottom: calc(100% + 0.65rem);
+  color: #fff;
+  font-family: sans-serif;
+  font-size: 0.72rem;
+  font-weight: 600;
+  left: 50%;
+  line-height: 1;
+  opacity: 0;
+  padding: 0.5rem 0.65rem;
+  pointer-events: none;
+  position: absolute;
+  transform: translate(-50%, 0.2rem);
+  transition: opacity 140ms ease, transform 140ms ease;
+  visibility: hidden;
+  white-space: nowrap;
+  z-index: 2;
+}
+
+.contact-tooltip::after {
+  border-left: 0.35rem solid transparent;
+  border-right: 0.35rem solid transparent;
+  border-top: 0.4rem solid #17212b;
+  content: '';
+  left: 50%;
+  position: absolute;
+  top: 100%;
+  transform: translateX(-50%);
+}
+
+.contact-link--icon:hover .contact-tooltip,
+.contact-link--icon:focus-visible .contact-tooltip {
+  opacity: 1;
+  transform: translate(-50%, 0);
+  visibility: visible;
 }
 .contact-link:hover,
 .contact-link:focus-visible {
