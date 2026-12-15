@@ -11,7 +11,7 @@
         </div>
         <p class="text-sm">{{ content }}</p>
         <NuxtLink
-          class="block px-3 py-1 mt-4 text-sm text-yellow-800 bg-yellow-400 rounded font-secondary hover:bg-yellow-500 hover:text-yellow-900"
+          class="button mt-4"
           :to="link"
           >Find out more</NuxtLink
         >
