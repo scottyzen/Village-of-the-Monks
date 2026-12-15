@@ -2,7 +2,7 @@
   <div>
     <app-masthead
       :featuredImage="image"
-      imageAlt="Duiske Abbey in Graiguenamanagh"
+      imageAlt="The River Barrow near Graiguenamanagh"
     />
 
     <main class="container">
@@ -67,7 +67,7 @@
 <script>
 import { pageSeo } from '@/utils/seo';
 
-const image = 'https://res.cloudinary.com/odriscolls/image/upload/q_auto,f_auto/v1584304548/duiske-abbey-header-extra-large.jpg';
+const image = 'https://res.cloudinary.com/odriscolls/image/upload/q_auto,f_auto/v1584304563/river-barrow-header-large.jpg';
 
 export default {
   data() {
