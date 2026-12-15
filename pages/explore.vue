@@ -1,8 +1,8 @@
 <template>
   <div>
     <app-masthead
-      featuredImage="https://res.cloudinary.com/odriscolls/image/upload/q_auto,f_auto/v1584304554/graig-air_x2.jpg"
-      imageAlt="Aerial view of Graiguenamanagh and Tinnahinch on the River Barrow"
+      :featuredImage="image"
+      imageAlt="Duiske Abbey in Graiguenamanagh"
     />
 
     <main class="container">
@@ -65,17 +65,22 @@
 </template>
 
 <script>
+import { pageSeo } from '@/utils/seo';
+
+const image = 'https://res.cloudinary.com/odriscolls/image/upload/q_auto,f_auto/v1584304548/duiske-abbey-header-extra-large.jpg';
+
 export default {
-  head() {
-    return {
-      title: 'Explore Graig | Village of the Monks',
-      meta: [{
-        hid: 'description',
-        name: 'description',
-        content: 'Explore Duiske Abbey, Tinnahinch Castle, the River Barrow and Brandon Hill in Graiguenamanagh.',
-      }],
-    };
+  data() {
+    return { image };
   },
+  head: pageSeo({
+    title: 'Explore Graig | Village of the Monks',
+    meta: [{
+      hid: 'description',
+      name: 'description',
+      content: 'Explore Duiske Abbey, Tinnahinch Castle, the River Barrow and Brandon Hill in Graiguenamanagh.',
+    }],
+  }, image),
 };
 </script>
 
