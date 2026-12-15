@@ -17,7 +17,7 @@
         aria-label="Main navigation"
         class="desktop-navigation hidden font-medium leading-tight tracking-tight text-gray-900 lg:flex"
       >
-        <NuxtLink v-for="link in links" :key="link.to" :to="link.to" class="whitespace-nowrap">
+        <NuxtLink v-for="link in links" :key="link.to" :to="link.to" class="whitespace-nowrap" :class="{ 'is-active': isActive(link) }">
           {{ link.label }}
         </NuxtLink>
       </nav>
@@ -58,7 +58,7 @@
             </button>
             <div class="flex flex-col">
               <NuxtLink class="p-2" to="/" @click.native="mobileMenuIsOpen = false">Home</NuxtLink>
-              <NuxtLink v-for="link in links" :key="link.to" class="p-2" :to="link.to" @click.native="mobileMenuIsOpen = false">
+              <NuxtLink v-for="link in links" :key="link.to" class="p-2" :class="{ 'is-active': isActive(link) }" :to="link.to" @click.native="mobileMenuIsOpen = false">
                 {{ link.label }}
               </NuxtLink>
             </div>
@@ -79,11 +79,20 @@ export default {
         { label: 'Activities', to: '/visit/do' },
         { label: 'Plan Your Visit', to: '/visit' },
         { label: 'Stories & Poems', to: '/stories' },
-        { label: 'Ask Graig', to: '/ask-graig' },
+        { label: 'Get in Touch', to: '/ask-graig' },
       ],
     };
   },
   methods: {
+    isActive(link) {
+      const path = this.$route.path.replace(/\/$/, '') || '/';
+
+      if (link.to === '/visit') {
+        return path === '/visit' || /^\/visit\/(stay|eat|drink|nearby)$/.test(path);
+      }
+
+      return path === link.to || path.startsWith(`${link.to}/`);
+    },
     closeMenu() {
       this.mobileMenuIsOpen = false;
       this.$nextTick(() => this.$refs.menuToggle.focus());
@@ -116,10 +125,28 @@ export default {
   font-size: 15px;
 }
 
-.desktop-navigation a:hover,
+.desktop-navigation a {
+  color: #536574;
+  text-decoration: none;
+}
+
+.desktop-navigation a:hover {
+  color: #354c5f;
+}
+
 .desktop-navigation a:focus-visible {
-  text-decoration: underline;
-  text-underline-offset: 0.25em;
+  outline: 2px solid #5b8f58;
+  outline-offset: 3px;
+}
+
+.desktop-navigation a.is-active {
+  color: #263f52;
+  font-weight: inherit;
+}
+
+#mobile-menu a.is-active {
+  color: #285d29;
+  font-weight: inherit;
 }
 
 .bounce-enter-active {

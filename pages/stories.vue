@@ -48,7 +48,7 @@ export default {
 
 <style scoped>
 section.stories-masthead {
-  height: clamp(16rem, 42vh, 24rem);
+  height: clamp(22rem, 52vh, 32rem);
 }
 .stories-list {
   display: grid;

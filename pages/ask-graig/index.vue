@@ -32,7 +32,7 @@
           <div>
             <label for="ask-topic" class="block mb-2 text-lg font-semibold">What’s on your mind?</label>
             <p id="ask-topic-note" class="mb-2 text-sm text-gray-600">Choose the closest fit — it helps us understand your message.</p>
-            <select id="ask-topic" v-model="topic" name="topic" class="w-full rounded border-2 border-gray-400 bg-white px-3 py-3 text-base leading-normal" aria-describedby="ask-topic-note" required>
+            <select id="ask-topic" v-model="topic" name="topic" class="ask-control ask-select" aria-describedby="ask-topic-note" required>
               <option value="">Choose one</option>
               <option value="question">Ask a question</option>
               <option value="memory">Share a memory</option>
@@ -45,9 +45,9 @@
             <textarea
               id="ask-message"
               name="message"
-              rows="5"
+              rows="4"
               maxlength="2000"
-              class="w-full rounded border-2 border-gray-400 bg-white px-3 py-3 text-base leading-normal"
+              class="ask-control ask-message"
               aria-describedby="ask-message-note"
               required
             ></textarea>
@@ -70,7 +70,7 @@
               type="email"
               maxlength="254"
               autocomplete="email"
-              class="w-full rounded border-2 border-gray-400 bg-white px-3 py-3 text-base leading-normal"
+              class="ask-control"
               aria-describedby="ask-privacy"
             />
           </div>
@@ -124,17 +124,42 @@ export default {
 </script>
 
 <style scoped>
-.ask-graig-form input,
-.ask-graig-form select,
-.ask-graig-form textarea {
+.ask-control {
+  background-color: rgba(255, 255, 255, 0.94);
+  border: 2px solid #9ca3af;
+  border-radius: 0.35rem;
   box-shadow: 0 1px 2px rgba(53, 76, 95, 0.12);
+  color: #1f2937;
+  display: block;
+  font-size: 1rem;
+  line-height: 1.35;
+  min-height: 2.75rem;
+  padding: 0.55rem 0.8rem;
+  width: 100%;
 }
 
-.ask-graig-form input:focus,
-.ask-graig-form select:focus,
-.ask-graig-form textarea:focus {
+.ask-select {
+  appearance: none;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='10' viewBox='0 0 16 10'%3E%3Cpath d='m2 2 6 6 6-6' fill='none' stroke='%23354c5f' stroke-linecap='round' stroke-linejoin='round' stroke-width='2'/%3E%3C/svg%3E");
+  background-position: right 0.85rem center;
+  background-repeat: no-repeat;
+  background-size: 0.9rem auto;
+  cursor: pointer;
+  padding-right: 2.9rem;
+}
+
+.ask-message {
+  min-height: 7.5rem;
+  resize: vertical;
+}
+
+.ask-control:focus {
   border-color: #5b8f58;
   box-shadow: 0 0 0 3px rgba(91, 143, 88, 0.25);
   outline: 0;
+}
+
+.ask-control:hover:not(:focus) {
+  border-color: #6b7280;
 }
 </style>
