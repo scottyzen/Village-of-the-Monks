@@ -33,10 +33,10 @@
 import axios from "axios";
 import Tinybox from "vue-tinybox";
 export default {
-  head() {
-    return {
+  setup() {
+    useHead({
       script: [{ src: "https://widget.cloudinary.com/v2.0/global/all.js" }],
-    };
+    });
   },
   props: ["name", "tag"],
   data() {

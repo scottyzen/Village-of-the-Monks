@@ -46,13 +46,15 @@ export default {
   data() {
     return { image, gallery };
   },
-  head: pageSeo({
-    title: "Peg Washington's Lane | Village of the Monks",
-    meta: [{
-      hid: 'description',
-      name: 'description',
-      content: "Discover the story of Peg Washington's Lane in Graiguenamanagh, reputed to be the world's smallest lane.",
-    }],
-  }, 'https://villageofthemonks.com' + image),
+  setup() {
+    useHead(pageSeo({
+      title: "Peg Washington's Lane | Village of the Monks",
+      meta: [{
+        key: 'description',
+        name: 'description',
+        content: "Discover the story of Peg Washington's Lane in Graiguenamanagh, reputed to be the world's smallest lane.",
+      }],
+    }, 'https://villageofthemonks.com' + image));
+  },
 };
 </script>

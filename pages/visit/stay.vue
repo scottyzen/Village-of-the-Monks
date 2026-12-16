@@ -8,11 +8,12 @@ export default {
   data() {
     return { section: sections.find(section => section.id === 'stay') };
   },
-  head() {
-    return pageSeo({
+  setup() {
+    const section = sections.find(section => section.id === 'stay');
+    useHead(pageSeo({
       title: 'Where to Stay in Graig | Village of the Monks',
-      meta: [{ hid: 'description', name: 'description', content: this.section.summary }],
-    }, 'https://res.cloudinary.com/odriscolls/image/upload/q_auto,f_auto/v1584304561/main-header-large.jpg');
+      meta: [{ key: 'description', name: 'description', content: section.summary }],
+    }, 'https://res.cloudinary.com/odriscolls/image/upload/q_auto,f_auto/v1584304561/main-header-large.jpg'));
   },
 };
 </script>

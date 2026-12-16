@@ -95,12 +95,12 @@
 import { pageSeo } from "@/utils/seo";
 
 export default {
-  head() {
-    return pageSeo({
+  setup() {
+    useHead(pageSeo({
       title: "Brandon Hill | Village of the Monks",
       meta: [
         {
-          hid: "description",
+          key: "description",
           name: "description",
           content:
             "Brandon Hill is the highest mountain in County Kilkenny.It is the termination of the chain of granitic mountains that raise from the shores of Dublin bay. The base of Brandon Hill on the side of the River Barrow and the hill running to Graig is composed of schist rock.",
@@ -111,7 +111,7 @@ export default {
             "Graiguenamanagh, Graignamanagh, abbey, Village, Monks, South-east, Kilkenny, Carlow, Tinnahinch, Castle, Brandon, Hill, Town, Books, Pubs, Ireland, schist, rock, forestry, tracks, hillside, trailhead",
         },
       ],
-    }, "https://res.cloudinary.com/odriscolls/image/upload/q_auto,f_auto/v1584304556/brandon-header-large.jpg");
+    }, "https://res.cloudinary.com/odriscolls/image/upload/q_auto,f_auto/v1584304556/brandon-header-large.jpg"));
   },
 };
 </script>

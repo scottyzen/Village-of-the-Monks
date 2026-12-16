@@ -34,14 +34,16 @@ import { pageSeo } from '@/utils/seo';
 const image = 'https://res.cloudinary.com/odriscolls/image/upload/q_auto,f_auto/v1584304563/river-barrow-header-large.jpg';
 
 export default {
-  head: pageSeo({
-    title: 'Stories & Poems | Village of the Monks',
-    meta: [{
-      hid: 'description',
-      name: 'description',
-      content: 'Discover stories and poems inspired by Graiguenamanagh and Tinnahinch.',
-    }],
-  }, image),
+  setup() {
+    useHead(pageSeo({
+      title: 'Stories & Poems | Village of the Monks',
+      meta: [{
+        key: 'description',
+        name: 'description',
+        content: 'Discover stories and poems inspired by Graiguenamanagh and Tinnahinch.',
+      }],
+    }, image));
+  },
 };
 </script>
 

@@ -1,28 +1,24 @@
 <template>
   <div class="w-full overflow-x-hidden">
     <app-nav />
-    <nuxt />
+    <slot />
     <app-footer />
   </div>
 </template>
 
-<script>
-import AppNav from "../components/AppNav";
+<script setup>
 import { canonicalUrl } from "@/utils/seo";
 
-export default {
-  head() {
-    const url = canonicalUrl(this.$route.path);
-    return {
-      link: [{ hid: "canonical", rel: "canonical", href: url }],
-      meta: [{ hid: "og:url", property: "og:url", content: url }],
-    };
-  },
-  components: {
-    AppNav,
-    AppFooter: () => import("@/components/AppFooter.vue"),
-  },
-};
+const route = useRoute();
+
+useHead(() => {
+  const url = canonicalUrl(route.path);
+
+  return {
+    link: [{ key: "canonical", rel: "canonical", href: url }],
+    meta: [{ key: "og:url", property: "og:url", content: url }],
+  };
+});
 </script>
 
 <style lang="postcss">

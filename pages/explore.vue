@@ -73,14 +73,16 @@ export default {
   data() {
     return { image };
   },
-  head: pageSeo({
-    title: 'Explore Graig | Village of the Monks',
-    meta: [{
-      hid: 'description',
-      name: 'description',
-      content: 'Explore Duiske Abbey, Tinnahinch Castle, the River Barrow and Brandon Hill in Graiguenamanagh.',
-    }],
-  }, image),
+  setup() {
+    useHead(pageSeo({
+      title: 'Explore Graig | Village of the Monks',
+      meta: [{
+        key: 'description',
+        name: 'description',
+        content: 'Explore Duiske Abbey, Tinnahinch Castle, the River Barrow and Brandon Hill in Graiguenamanagh.',
+      }],
+    }, image));
+  },
 };
 </script>
 

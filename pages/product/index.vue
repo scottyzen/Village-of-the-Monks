@@ -24,13 +24,15 @@
 import { pageSeo } from "@/utils/seo";
 
 export default {
-  head: pageSeo({
-    title: "Blog",
-    meta: [{
-      hid: "description",
-      name: "description",
-      content: "Website about Graignamanagh and the surrounding areas.",
-    }],
-  }, "https://res.cloudinary.com/odriscolls/image/upload/q_auto,f_auto/v1584304556/brandon-header-large.jpg"),
+  setup() {
+    useHead(pageSeo({
+      title: "Blog",
+      meta: [{
+        key: "description",
+        name: "description",
+        content: "Website about Graignamanagh and the surrounding areas.",
+      }],
+    }, "https://res.cloudinary.com/odriscolls/image/upload/q_auto,f_auto/v1584304556/brandon-header-large.jpg"));
+  },
 };
 </script>

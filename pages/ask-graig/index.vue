@@ -113,15 +113,15 @@ export default {
       this.topic = 'business-listing';
     }
   },
-  head() {
-    return pageSeo({
+  setup() {
+    useHead(pageSeo({
       title: 'Ask Graig | Village of the Monks',
       meta: [{
-        hid: 'description',
+        key: 'description',
         name: 'description',
         content: 'Ask a question or share a memory about Graiguenamanagh and Tinnahinch.',
       }],
-    }, 'https://res.cloudinary.com/odriscolls/image/upload/q_auto,f_auto/v1584304561/main-header-large.jpg');
+    }, 'https://res.cloudinary.com/odriscolls/image/upload/q_auto,f_auto/v1584304561/main-header-large.jpg'));
   },
 };
 </script>

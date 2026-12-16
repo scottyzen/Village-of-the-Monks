@@ -13,11 +13,11 @@
 
 <script>
 export default {
-  head() {
-    return {
+  setup() {
+    useHead({
       title: 'Thanks | Village of the Monks',
-      meta: [{ hid: 'robots', name: 'robots', content: 'noindex' }],
-    };
+      meta: [{ key: 'robots', name: 'robots', content: 'noindex' }],
+    });
   },
 };
 </script>

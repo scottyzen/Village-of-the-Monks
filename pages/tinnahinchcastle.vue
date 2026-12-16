@@ -96,12 +96,12 @@
 import { pageSeo } from "@/utils/seo";
 
 export default {
-  head() {
-    return pageSeo({
+  setup() {
+    useHead(pageSeo({
       title: "Tinnahinch Castle | Village of the Monks",
       meta: [
         {
-          hid: "description",
+          key: "description",
           name: "description",
           content:
             "Tinnahinch Castle was constructed in 1615 by James Butler. It was built to control a crossing where a wooden bridge once spanned the Barrow. Today the castle stands in ruins on the Carlow side of the river Barrow",
@@ -112,7 +112,7 @@ export default {
             "Graiguenamanagh, Graignamanagh, river, barrow, abbey, Village, bridge, Butler, Ormonde, Carlow, Tinnahinch, Castle, Brandon, Hill, ruins, Books, Pubs, Ireland, Duiske.",
         },
       ],
-    }, "https://res.cloudinary.com/odriscolls/image/upload/q_auto,f_auto/v1584304567/tinnahinch-castle-header-large.jpg");
+    }, "https://res.cloudinary.com/odriscolls/image/upload/q_auto,f_auto/v1584304567/tinnahinch-castle-header-large.jpg"));
   },
 };
 </script>

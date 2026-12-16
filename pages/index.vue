@@ -134,12 +134,12 @@
 import { pageSeo } from "@/utils/seo";
 
 export default {
-  head() {
-    return pageSeo({
+  setup() {
+    useHead(pageSeo({
       title: "Graiguenamanagh | Village of the Monks",
       meta: [
         {
-          hid: "description",
+          key: "description",
           name: "description",
           content:
             "Explore Graiguenamanagh and Tinnahinch, from Duiske Abbey and the Barrow towpath to Brandon Hill and the stories behind the town.",
@@ -150,7 +150,7 @@ export default {
             "Graiguenamanagh, Graignamanagh, river, barrow, abbey, Village, Monks, South-east, Kilkenny, Carlow, Tinnahinch, Castle, Brandon, Hill, Town, Books, Pubs, Ireland, Duiske.",
         },
       ],
-    }, "https://res.cloudinary.com/odriscolls/image/upload/q_auto,f_auto/v1584304561/main-header-large.jpg");
+    }, "https://res.cloudinary.com/odriscolls/image/upload/q_auto,f_auto/v1584304561/main-header-large.jpg"));
   },
   components: {
     Stats: () => import("@/components/Stats.vue"),
@@ -179,7 +179,7 @@ export default {
       this.width = window.innerWidth;
     },
   },
-  destroyed() {
+  beforeUnmount() {
     window.removeEventListener("scroll", this.handleScroll);
     window.removeEventListener("resize", this.handleResize);
   },
