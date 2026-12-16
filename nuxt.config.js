@@ -64,7 +64,7 @@ export default {
     gzip: true,
     trailingSlash: true,
     routes: [],
-    exclude: ['/index_backup']
+    exclude: ['/index_backup', '/ask-graig/thanks']
 },
   pageTransition: {
     name: 'fade',
