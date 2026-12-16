@@ -6,7 +6,7 @@
     ></app-masthead>
     <div class="container">
       <div class="flex flex-wrap justify-between">
-        <div class="w-full tracking-tight text-gray-600 md:w-9/20">
+        <div class="w-full tracking-tight text-gray-600 md:w-[45%]">
           <h1 class="title">
             <small>Cnoc Bhreanail</small>
             Brandon Hill
@@ -30,7 +30,7 @@
             limestone gravel near the foot of the mountain.
           </p>
         </div>
-        <div class="w-full mt-8 md:w-9/20 md:-mt-32">
+        <div class="w-full mt-8 md:w-[45%] md:-mt-32">
           <img
             src="https://res.cloudinary.com/odriscolls/image/upload/q_auto,f_auto/v1584304552/first-cross.jpg"
             alt="An early stone cross being erected on Brandon Hill in County Kilkenny"

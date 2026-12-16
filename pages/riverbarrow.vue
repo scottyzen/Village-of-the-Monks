@@ -5,7 +5,7 @@
       imageAlt="The River Barrow"></app-masthead>
     <div class="container">
       <div class="flex flex-wrap justify-between">
-        <div class="w-full tracking-tight text-gray-600 md:w-9/20">
+        <div class="w-full tracking-tight text-gray-600 md:w-[45%]">
           <h1 class="title">
             <small>An Bhearu</small>
             River Barrow
@@ -39,7 +39,7 @@
             canal cuts bypassing shallow stretches of the river.
           </p>
         </div>
-        <div class="w-full md:w-9/20 md:-mt-32">
+        <div class="w-full md:w-[45%] md:-mt-32">
           <img
             src="https://res.cloudinary.com/odriscolls/image/upload/q_auto,f_auto/v1584304554/graig-air_x2.jpg"
             alt="Aerial view of Graiguenamanagh and Tinnahinch on opposite banks of the River Barrow"
@@ -83,7 +83,7 @@
         class="my-16 origin-top-right transform scale-110" />
 
       <div class="flex flex-wrap justify-between">
-        <div class="w-full md:w-9/20">
+        <div class="w-full md:w-[45%]">
           <h2 id="bridge" class="title">George Semple Bridge</h2>
           <p>
             A stone bridge existed on the site of the present bridge before 1641. Following their
@@ -92,7 +92,7 @@
             crossing the river into Graigue, which the Confederate Army was defending.
           </p>
         </div>
-        <div class="w-full mt-4 md:w-9/20">
+        <div class="w-full mt-4 md:w-[45%]">
           <p>
             The earlier bridge was probably lost in the flood of 1763. The
             <a href="https://www.buildingsofireland.ie/buildings-search/building/12318004/graiguenamanagh-bridge-graiguenamanagh-graiguenamanagh-co-kilkenny" class="underline">National Inventory of Architectural Heritage</a>

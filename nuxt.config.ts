@@ -1,7 +1,9 @@
+import tailwindcss from "@tailwindcss/vite";
 import { env } from "node:process";
 import products from "./data/products";
 
 export default defineNuxtConfig({
+  css: ["~/assets/css/tailwind.css"],
   app: {
     head: {
       title: "Graiguenamanagh | Village of the Monks",
@@ -38,8 +40,10 @@ export default defineNuxtConfig({
   dir: {
     public: "static"
   },
+  vite: {
+    plugins: [tailwindcss()]
+  },
   modules: [
-    "nuxt-windicss",
     "@vite-pwa/nuxt",
     "@nuxtjs/sitemap"
   ],

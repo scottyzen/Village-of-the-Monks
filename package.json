@@ -23,9 +23,10 @@
     "vue-tinybox": "^1.3.0"
   },
   "devDependencies": {
+    "@tailwindcss/vite": "^4.3.5",
     "@types/node": "^26.6.12",
-    "nuxt-windicss": "^3.0.1",
     "sass": "^1.109.0",
+    "tailwindcss": "^4.3.5",
     "typescript": "^6.0.3",
     "vue-tsc": "^3.4.1"
   }

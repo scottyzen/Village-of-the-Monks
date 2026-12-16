@@ -8,7 +8,7 @@
       ></app-masthead>
       <div class="container">
         <div class="flex flex-wrap justify-between">
-          <div class="w-full tracking-tight text-gray-600 md:w-9/20">
+          <div class="w-full tracking-tight text-gray-600 md:w-[45%]">
             <h1 class="title">
               <small>Gráig na Manach</small>
               Graiguenamanagh
@@ -26,7 +26,7 @@
             </p>
           </div>
           <div
-            class="w-full mt-8 transition-all duration-150 mobile-dont-move md:w-9/20 md:-mt-32 ease"
+            class="w-full mt-8 transition-all duration-150 mobile-dont-move md:w-[45%] md:-mt-32 ease-in-out"
             :style="{ transform: `translate3D(0, ${scrollPos * 0.05}px, 0)` }"
           >
             <img
@@ -42,13 +42,13 @@
           class="flex flex-col-reverse flex-wrap justify-between md:flex-row md:mt-16"
         >
           <div
-            class="w-full mt-8 transition-all duration-150 mobile-dont-move md:mt-0 md:w-5/12 ease"
+            class="w-full mt-8 transition-all duration-150 mobile-dont-move md:mt-0 md:w-5/12 ease-in-out"
             :style="{ transform: `translate3D(0, ${scrollPos * 0.05}px, 0)` }"
           >
             <!-- Stats -->
             <stats />
           </div>
-          <div class="w-full mt-8 tracking-tight text-gray-600 md:w-9/20">
+          <div class="w-full mt-8 tracking-tight text-gray-600 md:w-[45%]">
             <p>
               Graig grew from a monastic settlement into a market town. The
               Barrow Navigation and Grand Canal linked it to New Ross and
@@ -191,7 +191,7 @@ export default {
   background: url("../assets/images/lazybg.jpg") repeat !important;
 }
 p {
-  @apply text-gray-600;
+  color: #4b5563;
 }
 #green-river {
   background: url("https://res.cloudinary.com/odriscolls/image/upload/q_auto,f_auto/v1584304557/green-river_x2.png")
