@@ -129,11 +129,11 @@ export default {
 
 <style scoped>
 .ask-control {
-  background-color: rgba(255, 255, 255, 0.94);
-  border: 2px solid #9ca3af;
+  background-color: var(--color-surface-white);
+  border: 2px solid var(--color-border-subtle);
   border-radius: 0.35rem;
-  box-shadow: 0 1px 2px rgba(53, 76, 95, 0.12);
-  color: #1f2937;
+  box-shadow: 0 1px 2px var(--color-shadow-ink);
+  color: var(--color-brand-ink);
   display: block;
   font-size: 1rem;
   line-height: 1.35;
@@ -158,12 +158,12 @@ export default {
 }
 
 .ask-control:focus {
-  border-color: #5b8f58;
-  box-shadow: 0 0 0 3px rgba(91, 143, 88, 0.25);
+  border-color: var(--color-brand-green);
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--color-brand-green) 25%, transparent);
   outline: 0;
 }
 
 .ask-control:hover:not(:focus) {
-  border-color: #6b7280;
+  border-color: var(--color-text-muted);
 }
 </style>

@@ -15,7 +15,7 @@
       <!-- Desktop Menu -->
       <nav
         aria-label="Main navigation"
-        class="desktop-navigation hidden font-medium leading-tight tracking-tight text-gray-900 lg:flex"
+        class="desktop-navigation hidden font-semibold leading-tight tracking-tight text-brand-ink lg:flex"
       >
         <NuxtLink v-for="link in links" :key="link.to" :to="link.to" class="whitespace-nowrap" :class="{ 'is-active': isActive(link) }">
           {{ link.label }}
@@ -37,7 +37,7 @@
             width="48"
             alt=""
             src="~/assets/images/menu.svg"
-            style="filter: drop-shadow(0 1px 3px rgba(0, 0, 0, 0.25))"
+            style="filter: drop-shadow(0 1px 3px var(--color-shadow-black))"
           />
         </button>
       </div>
@@ -106,15 +106,15 @@ export default {
   img {
     width: 30px;
     height: 60px;
-    filter: drop-shadow(0 1px 2px rgba(0, 0, 0, 0.1));
+    filter: drop-shadow(0 1px 2px var(--color-shadow-black));
   }
   span {
-    color: #fff;
+    color: var(--color-surface-white);
     font-size: 14px;
     line-height: 1;
     padding: 8px 0 0 8px;
     font-weight: 600;
-    text-shadow: 0 1px 5px rgba(0, 0, 0, 0.25);
+    text-shadow: 0 1px 5px var(--color-shadow-black);
   }
 }
 .desktop-navigation {
@@ -126,26 +126,33 @@ export default {
 }
 
 .desktop-navigation a {
-  color: #536574;
+  color: var(--color-brand-ink);
+  font-family: "proxima_novabold", "Helvetica Neue", Arial, sans-serif;
+  font-size: 16px;
   text-decoration: none;
 }
 
 .desktop-navigation a:hover {
-  color: #354c5f;
+  color: var(--color-brand-green);
 }
 
 .desktop-navigation a:focus-visible {
-  outline: 2px solid #5b8f58;
+  outline: 2px solid var(--color-brand-green);
   outline-offset: 3px;
 }
 
 .desktop-navigation a.is-active {
-  color: #263f52;
-  font-weight: inherit;
+  color: var(--color-brand-ink-active);
+  font-weight: 700;
+}
+
+#mobile-menu a {
+  color: var(--color-brand-ink);
+  font-family: "proxima_novabold", "Helvetica Neue", Arial, sans-serif;
 }
 
 #mobile-menu a.is-active {
-  color: #285d29;
+  color: var(--color-brand-green-active);
   font-weight: inherit;
 }
 

@@ -1,6 +1,30 @@
 @import "tailwindcss";
 
 @theme {
+  --color-brand-ink: #304956;
+  --color-brand-green: #417a45;
+  --color-brand-leaf: #76ad70;
+  --color-brand-yellow: #ffcf19;
+  --color-brand-yellow-hover: #efb912;
+  --color-brand-yellow-ink: #513700;
+  --color-brand-ink-active: #263f52;
+  --color-brand-green-active: #285d29;
+  --color-brand-green-deep: #339933;
+  --color-text-body: #4f585c;
+  --color-text-muted: #667479;
+  --color-surface-paper: #fbfcfa;
+  --color-surface-muted: #eef3ed;
+  --color-surface-white: #ffffff;
+  --color-border-subtle: #dce1df;
+  --color-footer: #161e22;
+  --color-footer-muted: #7f8b96;
+  --color-footer-link: #aab3bd;
+  --color-stat-surface: #dcb629;
+  --color-overlay: rgba(0, 0, 0, 0.75);
+  --color-shadow-black: rgba(0, 0, 0, 0.25);
+  --color-shadow-ink: rgba(53, 76, 95, 0.12);
+  --color-shadow-gold: rgba(181, 129, 41, 0.75);
+
   --color-gray-300: #d1d5db;
   --color-gray-600: #4b5563;
   --color-gray-700: #374151;
@@ -12,12 +36,15 @@
   --color-yellow-500: #f59e0b;
   --color-yellow-800: #92400e;
   --color-yellow-900: #78350f;
+  --font-sans: "proxima_novaregular", "Helvetica Neue", Arial, sans-serif;
+  --font-artistic: "rukolaregular", Georgia, serif;
+  --font-secondary: "festivo", "Trebuchet MS", sans-serif;
 }
 
 .container {
   width: 100%;
   margin-inline: auto;
-  padding-inline: 2rem;
+  padding-inline: 20px;
 }
 
 @media (min-width: 640px) {
@@ -29,6 +56,7 @@
 @media (min-width: 768px) {
   .container {
     max-width: 768px;
+    padding-inline: 32px;
   }
 }
 
@@ -51,17 +79,17 @@
 }
 
 .footer-link {
-  color: #aab3bd;
+  color: var(--color-footer-link);
   font-size: 0.85rem;
   line-height: 1.35;
   text-decoration: none;
 }
 
 .footer-link:focus-visible {
-  outline: 2px solid #facc15;
+  outline: 2px solid var(--color-brand-yellow);
   outline-offset: 3px;
 }
 
 .footer-link:hover {
-  color: #facc15;
+  color: var(--color-brand-yellow);
 }

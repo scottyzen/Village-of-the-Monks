@@ -67,7 +67,7 @@ export default defineNuxtConfig({
   sitemap: {
     zeroRuntime: true,
     urls: products.map((product) => `/product/${product.uid}`),
-    exclude: ["/ask-graig/thanks"]
+    exclude: ["/ask-graig/thanks", "/design-system"]
   },
   nitro: {
     preset: "static",

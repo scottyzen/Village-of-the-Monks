@@ -18,7 +18,7 @@ export default {
     },
     fill: {
       type: String,
-      default: "#fff"
+      default: "currentColor"
     }
   }
 };

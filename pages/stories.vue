@@ -63,7 +63,7 @@ export default {
   text-underline-offset: 0.2em;
 }
 .stories-list p {
-  color: #4b5563;
+  color: var(--color-text-body);
   line-height: 1.65;
   margin-top: 0.5rem;
 }

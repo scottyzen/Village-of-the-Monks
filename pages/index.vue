@@ -190,9 +190,6 @@ export default {
 .lazybg {
   background: url("../assets/images/lazybg.jpg") repeat !important;
 }
-p {
-  color: #4b5563;
-}
 #green-river {
   background: url("https://res.cloudinary.com/odriscolls/image/upload/q_auto,f_auto/v1584304557/green-river_x2.png")
     center top;
@@ -202,7 +199,7 @@ p {
   font-family: "rukolaregular";
 }
 .text-shadow-green {
-  text-shadow: 0 1px 3px rgba(39, 97, 39, 0.5);
+  text-shadow: 0 1px 3px color-mix(in srgb, var(--color-brand-green) 50%, transparent);
 }
 @media screen and (max-width: 768px) {
   .mobile-dont-move {

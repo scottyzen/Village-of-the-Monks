@@ -62,14 +62,14 @@ export default {
 }
 .contact-link {
   align-items: center;
-  color: #354c5f;
+  color: var(--color-brand-ink);
   display: inline-flex;
   font-size: 0.85rem;
   font-weight: 400;
   gap: 0.35rem;
   line-height: 1.5;
   text-decoration: underline;
-  text-decoration-color: rgba(125, 176, 112, 0.8);
+  text-decoration-color: color-mix(in srgb, var(--color-brand-leaf) 80%, transparent);
   text-decoration-thickness: 2px;
   text-underline-offset: 0.2em;
 }
@@ -84,10 +84,10 @@ export default {
 }
 
 .contact-tooltip {
-  background: #17212b;
+  background: var(--color-brand-ink-active);
   border-radius: 0.4rem;
   bottom: calc(100% + 0.65rem);
-  color: #fff;
+  color: var(--color-surface-white);
   font-family: sans-serif;
   font-size: 0.72rem;
   font-weight: 600;
@@ -107,7 +107,7 @@ export default {
 .contact-tooltip::after {
   border-left: 0.35rem solid transparent;
   border-right: 0.35rem solid transparent;
-  border-top: 0.4rem solid #17212b;
+  border-top: 0.4rem solid var(--color-brand-ink-active);
   content: '';
   left: 50%;
   position: absolute;
@@ -123,6 +123,6 @@ export default {
 }
 .contact-link:hover,
 .contact-link:focus-visible {
-  color: #285d29;
+  color: var(--color-brand-green-active);
 }
 </style>

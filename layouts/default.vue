@@ -46,6 +46,24 @@ useHead(() => {
   font-display: swap;
 }
 
+@font-face {
+  font-family: "proxima_novaregular";
+  src: url("../assets/fonts/proximanova-regular-webfont.woff2") format("woff2"),
+    url("../assets/fonts/proximanova-regular-webfont.woff") format("woff");
+  font-weight: normal;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "proxima_novabold";
+  src: url("../assets/fonts/proximanova-bold-webfont.woff2") format("woff2"),
+    url("../assets/fonts/proximanova-bold-webfont.woff") format("woff");
+  font-weight: bold;
+  font-style: normal;
+  font-display: swap;
+}
+
 html {
   font-size: 18px;
   word-spacing: 1px;
@@ -59,15 +77,17 @@ html {
 body {
   background: url("https://res.cloudinary.com/odriscolls/image/upload/q_auto,f_auto/v1584304546/body-bg.png");
   background-size: 600px;
+  color: var(--color-text-body);
+  font-family: "proxima_novaregular", "Helvetica Neue", Arial, sans-serif;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
 }
 
 :root {
-  --colour-ink: #354c5f;
-  --colour-moss: #5b8f58;
-  --colour-yellow: #facc15;
-  --colour-yellow-dark: #713f12;
+  --colour-ink: var(--color-brand-ink);
+  --colour-moss: var(--color-brand-green);
+  --colour-yellow: var(--color-brand-yellow);
+  --colour-yellow-dark: var(--color-brand-yellow-ink);
 }
 
 .title {
@@ -80,7 +100,7 @@ body {
   position: relative;
   padding: 30px 10px 10px;
   font-family: "rukolaregular";
-  color: #354c5f;
+  color: var(--color-brand-ink);
 }
 
 .title small {
@@ -91,7 +111,19 @@ body {
   left: 0;
   right: 0;
   line-height: 1;
-  color: rgba(51, 153, 51, 0.75);
+  color: color-mix(in srgb, var(--color-brand-green-deep) 75%, transparent);
+}
+
+.artistic-title {
+  min-height: 3.5rem;
+  background: url("https://res.cloudinary.com/odriscolls/image/upload/q_auto,f_auto/v1584304564/section-title-brush-4.png") no-repeat center;
+  background-size: contain;
+  color: var(--colour-ink);
+  font-family: "rukolaregular";
+  font-size: clamp(2.75rem, 7vw, 4rem);
+  line-height: 1.05;
+  padding: 0.15rem 0.5rem 0.35rem;
+  text-wrap: balance;
 }
 
 .font-secondary {
@@ -103,7 +135,7 @@ body {
   background: var(--colour-yellow);
   border: 0;
   border-radius: 0.2rem;
-  box-shadow: 0 2px 0 rgba(113, 63, 18, 0.16);
+  box-shadow: 0 2px 0 color-mix(in srgb, var(--color-brand-yellow-ink) 16%, transparent);
   color: var(--colour-yellow-dark);
   cursor: pointer;
   display: inline-flex;
@@ -118,8 +150,8 @@ body {
 }
 
 .button:hover {
-  background: #eab308;
-  box-shadow: 0 3px 0 rgba(113, 63, 18, 0.2);
+  background: var(--color-brand-yellow-hover);
+  box-shadow: 0 3px 0 color-mix(in srgb, var(--color-brand-yellow-ink) 20%, transparent);
   color: var(--colour-yellow-dark);
   transform: translateY(-1px);
 }
@@ -140,7 +172,7 @@ body {
 }
 
 .visit-page-summary {
-  color: #4b5563;
+  color: var(--color-text-body);
   font-size: 1rem;
   line-height: 1.6;
   margin: 1rem auto 0;
@@ -177,7 +209,7 @@ body {
 }
 
 .visit-listing-detail {
-  color: #4b5563;
+  color: var(--color-text-body);
   font-size: 0.9rem;
   line-height: 1.55;
   margin-top: 0.45rem;
@@ -185,7 +217,7 @@ body {
 }
 
 .visit-page-note {
-  color: #4b5563;
+  color: var(--color-text-body);
   font-size: 0.85rem;
   line-height: 1.5;
   margin-top: 4rem;
@@ -212,7 +244,7 @@ body {
 }
 
 .text-green {
-  color: #7db070;
+  color: var(--color-brand-leaf);
 }
 
 @keyframes fadeout {

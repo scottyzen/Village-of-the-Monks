@@ -80,7 +80,7 @@ export default {
   img { width: 100%; aspect-ratio: 1; object-fit: cover; }
 }
 .full-image {
-  background: rgba(0, 0, 0, 0.75);
+  background: var(--color-overlay);
   position: fixed;
   top: 0;
   right: 0;
@@ -108,7 +108,7 @@ export default {
   position: absolute;
   right: 1rem;
   top: 1rem;
-  color: #fff;
+  color: var(--color-surface-white);
   text-decoration: underline;
 }
 .icon {

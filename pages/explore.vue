@@ -91,7 +91,7 @@ export default {
   margin-top: 3rem;
 }
 .explore-lane {
-  border-top: 1px solid rgba(107, 114, 128, 0.3);
+  border-top: 1px solid color-mix(in srgb, var(--color-text-muted) 30%, transparent);
   margin: 3rem auto 5rem;
   max-width: 48rem;
   padding-top: 2rem;

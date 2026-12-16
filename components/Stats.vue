@@ -53,19 +53,19 @@ export default {
 
 <style  scoped>
 .text-yellow-darkest {
-	color: #5d3207;
+	color: var(--color-brand-yellow-ink);
 }
 .bg-yellow {
-	background-color: #dcb629;
+	background-color: var(--color-stat-surface);
 }
 .stat-icon {
 	width: 42px;
 	height: 42px;
-	filter: drop-shadow(0 1px 0.5px rgb(155, 113, 41, 0.5));
+	filter: drop-shadow(0 1px 0.5px var(--color-shadow-gold));
 }
 .stat-info {
-	color: #fff;
-	text-shadow: 0 1px 1px rgba(181, 129, 41, 0.75), 0 1px 0 rgb(144, 106, 30, 0.1);
+	color: var(--color-surface-white);
+	text-shadow: 0 1px 1px var(--color-shadow-gold);
 	line-height: 1.25;
 }
 </style>
