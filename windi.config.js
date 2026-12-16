@@ -23,7 +23,7 @@ module.exports = {
     },
   },
   shortcuts: {
-    'footer-link': 'text-[0.85rem] leading-[1.35] text-[#aab3bd] no-underline hover:text-yellow-400 focus-visible:outline focus-visible:outline-2 focus-visible:outline-[#facc15] focus-visible:outline-offset-[3px]',
+    'footer-link': 'text-[0.85rem] leading-[1.35] text-[#aab3bd] no-underline hover:text-[#facc15] focus-visible:outline focus-visible:outline-2 focus-visible:outline-[#facc15] focus-visible:outline-offset-[3px]',
   },
   plugins: [ 
     typography

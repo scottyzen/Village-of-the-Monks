@@ -51,7 +51,7 @@
         <span>© {{ new Date().getFullYear() }} Village of the Monks</span>
         <span>
           Built by 
-          <a class="text-yellow-400 no-underline focus-visible:outline focus-visible:outline-2 focus-visible:outline-[#facc15] focus-visible:outline-offset-[3px]" href="https://scottyzen.com" target="_blank" rel="noopener noreferrer">Scott Kennedy</a>
+          <a class="text-[#facc15] no-underline focus-visible:outline focus-visible:outline-2 focus-visible:outline-[#facc15] focus-visible:outline-offset-[3px]" href="https://scottyzen.com" target="_blank" rel="noopener noreferrer">Scott Kennedy</a>
         </span>
       </div>
     </div>
