@@ -26,8 +26,6 @@
           <NuxtLink to="/visit/stay">Where to stay</NuxtLink>
           <NuxtLink to="/visit/eat">Where to eat</NuxtLink>
           <NuxtLink to="/visit/drink">Where to drink</NuxtLink>
-          <a href="https://visitkilkenny.ie/members/mick-doyles-pub/" target="_blank" rel="noopener noreferrer">Mick Doyle’s Pub</a>
-          <a href="https://odriscollsbar.netlify.app/" target="_blank" rel="noopener noreferrer">O’Driscoll’s Bar &amp; Beer Garden</a>
           <NuxtLink to="/visit/do">Things to do</NuxtLink>
           <NuxtLink to="/visit/nearby">Nearby</NuxtLink>
         </nav>
@@ -38,7 +36,6 @@
         <nav class="footer-links" aria-label="Stories and community">
           <NuxtLink to="/stories">Stories &amp; Poems</NuxtLink>
           <NuxtLink to="/ask-graig">Get in touch</NuxtLink>
-          <a href="https://www.facebook.com/Graignamanagh-Regatta-402147136571713/?fref=ts" target="_blank" rel="noopener noreferrer">River Regatta</a>
           <a href="https://www.facebook.com/graiguenamanagh.tidytowns?fref=ts" target="_blank" rel="noopener noreferrer">Tidy Towns</a>
           <a href="https://www.facebook.com/Graiguenamanagh-GAA-Club-500349973410896" target="_blank" rel="noopener noreferrer">G.A.A. Club</a>
           <a href="https://www.facebook.com/profile.php?id=100007286447440&amp;fref=ts" target="_blank" rel="noopener noreferrer">Angling Club</a>
