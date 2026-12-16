@@ -5,7 +5,7 @@
 		</div>
 		<ul class="z-50 flex flex-wrap instagram-feed">
 			<li class="absolute" :style="{ animation: media.animation, top: media.top + '%' }" v-for="media in instaImages" v-bind:key="media.node.id">
-				<a :href="'https://www.instagram.com/p/' + media.node.shortcode" target="_blank">
+				<a :href="'https://www.instagram.com/p/' + media.node.shortcode" target="_blank" rel="noopener noreferrer">
 					<img :style="{ width: media.size + 'px' }" :src="media.node.thumbnail_src" :alt="media.node.accessibility_caption" />
 				</a>
 				<div class="flex justify-between text-xs leading-tight tracking-tight text-gray-600 details">

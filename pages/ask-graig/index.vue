@@ -93,6 +93,7 @@
             <a
               class="underline"
               href="https://www.kilkennylibrary.ie/media/qzgbasvr/mary_bur_book_6-1.pdf#page=33"
+              target="_blank" rel="noopener noreferrer"
             >See Mary Burtchaell’s sketch and the Historical Society’s notes</a>.
           </p>
         </aside>

@@ -4,6 +4,8 @@
       v-for="link in links"
       :key="link.url"
       :href="link.url"
+      :target="isWebLink(link.url) ? '_blank' : null"
+      :rel="isWebLink(link.url) ? 'noopener noreferrer' : null"
       :aria-label="iconFor(link.url) ? link.label : null"
       :class="{ 'contact-link--icon': iconFor(link.url) }"
       class="contact-link"
@@ -36,6 +38,9 @@ export default {
     links: { type: Array, required: true },
   },
   methods: {
+    isWebLink(url) {
+      return /^(https?:)?\/\//i.test(url);
+    },
     iconFor(url) {
       if (/^mailto:/i.test(url)) return 'email';
       if (/^https?:\/\/(?:www\.)?airbnb\.(?:ie|com)(?:[/:?#]|$)/i.test(url)) return 'airbnb';

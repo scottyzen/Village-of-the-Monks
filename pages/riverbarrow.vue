@@ -95,7 +95,7 @@
         <div class="w-full mt-4 md:w-9/20">
           <p>
             The earlier bridge was probably lost in the flood of 1763. The
-            <a href="https://www.buildingsofireland.ie/buildings-search/building/12318004/graiguenamanagh-bridge-graiguenamanagh-graiguenamanagh-co-kilkenny" class="underline">National Inventory of Architectural Heritage</a>
+            <a href="https://www.buildingsofireland.ie/buildings-search/building/12318004/graiguenamanagh-bridge-graiguenamanagh-graiguenamanagh-co-kilkenny" target="_blank" rel="noopener noreferrer" class="underline">National Inventory of Architectural Heritage</a>
             dates the present seven-arch bridge to 1764–67 and attributes its design to George Smith.
           </p>
           <p class="mt-4">
