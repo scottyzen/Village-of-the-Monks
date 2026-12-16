@@ -18,7 +18,7 @@
             was built between 1764 and 1767.
           </p>
           <p>
-            The <a href="https://consult.kilkenny.ie/en/consultation/graiguenamanaghtinnahinch-draft-joint-lap/chapter/02-graiguenamanagh-tinnahinch-context" class="underline">council’s heritage account</a>
+            The <a href="https://consult.kilkenny.ie/en/consultation/graiguenamanaghtinnahinch-draft-joint-lap/chapter/02-graiguenamanagh-tinnahinch-context" target="_blank" rel="noopener noreferrer" class="underline">council’s heritage account</a>
             records that the castle burned around 1700.
           </p>
         </div>
@@ -37,7 +37,7 @@
             This undated newspaper clipping mixes local history with folklore.
             The banquet story is a legend, not a documented event. Another
             version was recorded in the
-            <a href="https://www.duchas.ie/en/cbes/4758546/4753467/5015420" class="underline">Schools’ Collection</a>.
+            <a href="https://www.duchas.ie/en/cbes/4758546/4753467/5015420" target="_blank" rel="noopener noreferrer" class="underline">Schools’ Collection</a>.
           </p>
           <p class="mb-2">
             At Tinnahinch (Tighe-na-hinse, the House of the Island or River

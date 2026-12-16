@@ -62,7 +62,7 @@
           <p>
             The signed loop starts and finishes at the Outdoor Hub in
             Graiguenamanagh. See the
-            <a href="https://www.sportireland.ie/outdoors/walking/trails/brandon-hill-loop" class="underline">Sport Ireland route and map</a>.
+            <a href="https://www.sportireland.ie/outdoors/walking/trails/brandon-hill-loop" target="_blank" rel="noopener noreferrer" class="underline">Sport Ireland route and map</a>.
           </p>
           <div class="flex mt-8">
             <div class="w-1/3">

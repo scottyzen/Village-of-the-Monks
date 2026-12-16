@@ -9,7 +9,7 @@
       <li v-for="entry in section.entries.slice(0, 3)" :key="entry.name" class="visit-listing">
         <component :is="isFirst ? 'h2' : 'h3'" class="visit-listing-title">
           <NuxtLink v-if="entry.url && entry.url.charAt(0) === '/'" class="underline" :to="entry.url">{{ entry.name }}</NuxtLink>
-          <a v-else-if="entry.url" class="underline" :href="entry.url">{{ entry.name }}</a>
+          <a v-else-if="entry.url" class="underline" :href="entry.url" target="_blank" rel="noopener noreferrer">{{ entry.name }}</a>
           <span v-else>{{ entry.name }}</span>
         </component>
         <p class="visit-listing-detail">{{ entry.detail }}</p>
