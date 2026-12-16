@@ -9,7 +9,7 @@
     </ul>
     <div v-if="galleryIsActive" ref="dialog" class="full-image" role="dialog" aria-modal="true"
       aria-label="Image gallery" tabindex="-1" @click.self="closeGallery" @keydown.esc="closeGallery" @keydown.tab="trapFocus">
-      <button class="close-gallery" type="button" @click="closeGallery">Close</button>
+      <button ref="closeButton" class="close-gallery" type="button" @click="closeGallery">Close</button>
       <button type="button" class="gallery-arrow" :disabled="selectedImageIndex === 0" aria-label="Previous image" @click="prevImage">
         <img class="icon" src="~assets/images/arrow-back-outline.svg" alt="" />
       </button>
@@ -55,11 +55,17 @@ export default {
     },
     prevImage() {
       if (this.selectedImageIndex > 0) {
+        if (this.selectedImageIndex === 1) {
+          this.$refs.closeButton.focus();
+        }
         this.selectedImageIndex--;
       }
     },
     nextImage() {
       if (this.selectedImageIndex < this.galleryData.length - 1) {
+        if (this.selectedImageIndex === this.galleryData.length - 2) {
+          this.$refs.closeButton.focus();
+        }
         this.selectedImageIndex++;
       }
     }

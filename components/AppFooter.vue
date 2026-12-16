@@ -26,6 +26,8 @@
           <NuxtLink to="/visit/stay">Where to stay</NuxtLink>
           <NuxtLink to="/visit/eat">Where to eat</NuxtLink>
           <NuxtLink to="/visit/drink">Where to drink</NuxtLink>
+          <a href="https://visitkilkenny.ie/members/mick-doyles-pub/" target="_blank" rel="noopener noreferrer">Mick Doyle’s Pub</a>
+          <a href="https://odriscollsbar.netlify.app/" target="_blank" rel="noopener noreferrer">O’Driscoll’s Bar &amp; Beer Garden</a>
           <NuxtLink to="/visit/do">Things to do</NuxtLink>
           <NuxtLink to="/visit/nearby">Nearby</NuxtLink>
         </nav>
@@ -35,12 +37,14 @@
         <h2 id="footer-community">Stories &amp; community</h2>
         <nav class="footer-links" aria-label="Stories and community">
           <NuxtLink to="/stories">Stories &amp; Poems</NuxtLink>
-          <NuxtLink to="/thedesertedvillage">The Deserted Village</NuxtLink>
-          <NuxtLink to="/ioncewaslostnowimfound">I Once Was Lost</NuxtLink>
           <NuxtLink to="/ask-graig">Get in touch</NuxtLink>
           <a href="https://www.facebook.com/Graignamanagh-Regatta-402147136571713/?fref=ts" target="_blank" rel="noopener noreferrer">River Regatta</a>
           <a href="https://www.facebook.com/graiguenamanagh.tidytowns?fref=ts" target="_blank" rel="noopener noreferrer">Tidy Towns</a>
           <a href="https://www.facebook.com/Graiguenamanagh-GAA-Club-500349973410896" target="_blank" rel="noopener noreferrer">G.A.A. Club</a>
+          <a href="https://www.facebook.com/profile.php?id=100007286447440&amp;fref=ts" target="_blank" rel="noopener noreferrer">Angling Club</a>
+          <a href="https://www.facebook.com/brandonhillcross" target="_blank" rel="noopener noreferrer">Brandon Hill Cross Committee</a>
+          <a href="https://www.facebook.com/Highview-Athletic-FC-205142806201352/" target="_blank" rel="noopener noreferrer">Highview Athletic F.C.</a>
+          <a href="https://lennonbusservices.ie/" target="_blank" rel="noopener noreferrer">Lennon Bus Services</a>
         </nav>
       </section>
     </div>

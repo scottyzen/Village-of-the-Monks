@@ -22,20 +22,21 @@
 
 <script>
 import sections from '@/data/visit';
+import { pageSeo } from '@/utils/seo';
 
 export default {
   data() {
     return { sections };
   },
   head() {
-    return {
+    return pageSeo({
       title: 'Visit Graig: Where to Stay, Eat and Explore',
       meta: [{
         hid: 'description',
         name: 'description',
         content: 'Plan a visit to Graiguenamanagh and Tinnahinch: local places to stay, eat and drink, plus walks and things to do.',
       }],
-    };
+    }, 'https://res.cloudinary.com/odriscolls/image/upload/q_auto,f_auto/v1584304561/main-header-large.jpg');
   },
 };
 </script>

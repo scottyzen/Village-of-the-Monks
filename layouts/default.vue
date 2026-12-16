@@ -1,9 +1,7 @@
 <template>
   <div class="w-full overflow-x-hidden">
     <app-nav />
-    <!-- <transition name="scott" mode> -->
     <nuxt />
-    <!-- </transition> -->
     <app-footer />
   </div>
 </template>
@@ -170,7 +168,7 @@ body {
 }
 
 .visit-listing-title {
-  color: #10b981;
+  color: var(--colour-ink);
   font-family: "festivo";
   font-size: 1.05rem;
   line-height: 1.2;
