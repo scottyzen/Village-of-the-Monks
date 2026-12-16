@@ -47,33 +47,31 @@
   </div>
 </template>
 
-<script>
+<script setup>
 import { pageSeo } from "@/utils/seo";
 import products from "@/data/products";
 
-export default {
-  head() {
-    return pageSeo({
-      title: this.product.title + " | Village of the Monks",
-      meta: [{
-        hid: "description",
-        name: "description",
-        content: this.product.label,
-      }],
-    }, "https://villageofthemonks.com" + this.product.image);
-  },
-  asyncData({ params, error }) {
-    const product = products.find((item) => item.uid === params.uid);
-    if (!product) {
-      error({ statusCode: 404, message: "Product not found" });
-      return;
-    }
-    return {
-      product,
-      relatedProducts: products.filter((item) => product.related.includes(item.uid)),
-    };
-  },
-};
+const route = useRoute();
+const product = products.find((item) => item.uid === route.params.uid);
+
+if (!product) {
+  throw createError({ statusCode: 404, message: "Product not found" });
+}
+
+const relatedProducts = computed(() =>
+  products.filter((item) => product.related.includes(item.uid))
+);
+
+useHead(() =>
+  pageSeo({
+    title: `${product.title} | Village of the Monks`,
+    meta: [{
+      key: "description",
+      name: "description",
+      content: product.label,
+    }],
+  }, `https://villageofthemonks.com${product.image}`)
+);
 </script>
 
 <style scoped>

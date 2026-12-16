@@ -88,12 +88,12 @@
 import { pageSeo } from "@/utils/seo";
 
 export default {
-  head() {
-    return pageSeo({
+  setup() {
+    useHead(pageSeo({
       title: 'Duiske Abbey | Village of the Monks',
       meta: [
         {
-          hid: 'description',
+          key: 'description',
           name: 'description',
           content:
             'Duiske Abbey originated in the 13th century as the church of a Cistercian monastery. Today it is a Catholic parish church in Graiguenamanagh, County Kilkenny.',
@@ -104,7 +104,7 @@ export default {
             'Graiguenamanagh, Graignamanagh, abbey, Village, Monks, South-east, Kilkenny, Carlow, Catholic, Castle, Brandon, Hill, Town, Books, Church, parish, Ireland, Duiske, monastery',
         },
       ],
-    }, "https://res.cloudinary.com/odriscolls/image/upload/q_auto,f_auto/v1584304548/duiske-abbey-header-large.jpg");
+    }, "https://res.cloudinary.com/odriscolls/image/upload/q_auto,f_auto/v1584304548/duiske-abbey-header-large.jpg"));
   },
   data() {
     return {

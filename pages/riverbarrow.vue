@@ -5,7 +5,7 @@
       imageAlt="The River Barrow"></app-masthead>
     <div class="container">
       <div class="flex flex-wrap justify-between">
-        <div class="w-full tracking-tight text-gray-600 md:w-9/20">
+        <div class="w-full tracking-tight text-gray-600 md:w-[45%]">
           <h1 class="title">
             <small>An Bhearu</small>
             River Barrow
@@ -39,7 +39,7 @@
             canal cuts bypassing shallow stretches of the river.
           </p>
         </div>
-        <div class="w-full md:w-9/20 md:-mt-32">
+        <div class="w-full md:w-[45%] md:-mt-32">
           <img
             src="https://res.cloudinary.com/odriscolls/image/upload/q_auto,f_auto/v1584304554/graig-air_x2.jpg"
             alt="Aerial view of Graiguenamanagh and Tinnahinch on opposite banks of the River Barrow"
@@ -83,7 +83,7 @@
         class="my-16 origin-top-right transform scale-110" />
 
       <div class="flex flex-wrap justify-between">
-        <div class="w-full md:w-9/20">
+        <div class="w-full md:w-[45%]">
           <h2 id="bridge" class="title">George Semple Bridge</h2>
           <p>
             A stone bridge existed on the site of the present bridge before 1641. Following their
@@ -92,7 +92,7 @@
             crossing the river into Graigue, which the Confederate Army was defending.
           </p>
         </div>
-        <div class="w-full mt-4 md:w-9/20">
+        <div class="w-full mt-4 md:w-[45%]">
           <p>
             The earlier bridge was probably lost in the flood of 1763. The
             <a href="https://www.buildingsofireland.ie/buildings-search/building/12318004/graiguenamanagh-bridge-graiguenamanagh-graiguenamanagh-co-kilkenny" target="_blank" rel="noopener noreferrer" class="underline">National Inventory of Architectural Heritage</a>
@@ -116,12 +116,12 @@
 import { pageSeo } from "@/utils/seo";
 
 export default {
-  head() {
-    return pageSeo({
+  setup() {
+    useHead(pageSeo({
       title: 'River Barrow | Village of the Monks',
       meta: [
         {
-          hid: 'description',
+          key: 'description',
           name: 'description',
           content:
             'The River Barrow is a bustling, colorful navigation. The river runs for 192 km from its source in Glenbarrow in the Slieve Bloom Mountains in the midlands of Ireland to the sea. The Barrow has long been recognized as a unique area of great natural beauty with high amenity value, traversing the counties of Laois, Kildare, Carlow, Kilkenny and Wexford.',
@@ -132,7 +132,7 @@ export default {
             'Graiguenamanagh, Graignamanagh, river, barrow, abbey, Village, Monks, Wexford, Kilkenny, Carlow, Kildare, navigation, Town, Books, Pubs, Ireland, Duiske, Slieve, Bloom, Mountains',
         },
       ],
-    }, "https://res.cloudinary.com/odriscolls/image/upload/q_auto,f_auto/v1584304563/river-barrow-header-large.jpg");
+    }, "https://res.cloudinary.com/odriscolls/image/upload/q_auto,f_auto/v1584304563/river-barrow-header-large.jpg"));
   },
 };
 </script>

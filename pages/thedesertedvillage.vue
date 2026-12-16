@@ -71,16 +71,18 @@
 import { pageSeo } from "@/utils/seo";
 
 export default {
-  head: pageSeo({
-    title: "The Deserted Village | Village of the Monks",
-    meta: [
-      {
-        hid: "description",
-        name: "description",
-        content:
-          "The Deserted Village is a poem about Tinnahinch. Written by Eddie Power."
-      }
-    ]
-  }, "https://res.cloudinary.com/odriscolls/image/upload/q_auto,f_auto/v1584304567/tinnahinch-castle-header-large.jpg")
+  setup() {
+    useHead(pageSeo({
+      title: "The Deserted Village | Village of the Monks",
+      meta: [
+        {
+          key: "description",
+          name: "description",
+          content:
+            "The Deserted Village is a poem about Tinnahinch. Written by Eddie Power."
+        }
+      ]
+    }, "https://res.cloudinary.com/odriscolls/image/upload/q_auto,f_auto/v1584304567/tinnahinch-castle-header-large.jpg"));
+  }
 };
 </script>

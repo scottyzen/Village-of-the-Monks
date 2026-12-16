@@ -6,7 +6,7 @@
     ></app-masthead>
     <div class="container">
       <div class="flex flex-wrap justify-between">
-        <div class="w-full tracking-tight text-gray-600 md:w-9/20">
+        <div class="w-full tracking-tight text-gray-600 md:w-[45%]">
           <h1 class="title">
             <small>Cnoc Bhreanail</small>
             Brandon Hill
@@ -30,7 +30,7 @@
             limestone gravel near the foot of the mountain.
           </p>
         </div>
-        <div class="w-full mt-8 md:w-9/20 md:-mt-32">
+        <div class="w-full mt-8 md:w-[45%] md:-mt-32">
           <img
             src="https://res.cloudinary.com/odriscolls/image/upload/q_auto,f_auto/v1584304552/first-cross.jpg"
             alt="An early stone cross being erected on Brandon Hill in County Kilkenny"
@@ -95,12 +95,12 @@
 import { pageSeo } from "@/utils/seo";
 
 export default {
-  head() {
-    return pageSeo({
+  setup() {
+    useHead(pageSeo({
       title: "Brandon Hill | Village of the Monks",
       meta: [
         {
-          hid: "description",
+          key: "description",
           name: "description",
           content:
             "Brandon Hill is the highest mountain in County Kilkenny.It is the termination of the chain of granitic mountains that raise from the shores of Dublin bay. The base of Brandon Hill on the side of the River Barrow and the hill running to Graig is composed of schist rock.",
@@ -111,7 +111,7 @@ export default {
             "Graiguenamanagh, Graignamanagh, abbey, Village, Monks, South-east, Kilkenny, Carlow, Tinnahinch, Castle, Brandon, Hill, Town, Books, Pubs, Ireland, schist, rock, forestry, tracks, hillside, trailhead",
         },
       ],
-    }, "https://res.cloudinary.com/odriscolls/image/upload/q_auto,f_auto/v1584304556/brandon-header-large.jpg");
+    }, "https://res.cloudinary.com/odriscolls/image/upload/q_auto,f_auto/v1584304556/brandon-header-large.jpg"));
   },
 };
 </script>

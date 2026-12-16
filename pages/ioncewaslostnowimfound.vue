@@ -183,15 +183,17 @@
 import { pageSeo } from "@/utils/seo";
 
 export default {
-  head: pageSeo({
-    title: "I once was lost - now Im found | Village of the Monks",
-    meta: [
-      {
-        hid: "description",
-        name: "description",
-        content: "I once was lost - now Im found. by Arminta Wallace",
-      },
-    ],
-  }, "https://res.cloudinary.com/odriscolls/image/upload/q_auto,f_auto/v1584304563/river-barrow-header-large.jpg"),
+  setup() {
+    useHead(pageSeo({
+      title: "I once was lost - now Im found | Village of the Monks",
+      meta: [
+        {
+          key: "description",
+          name: "description",
+          content: "I once was lost - now Im found. by Arminta Wallace",
+        },
+      ],
+    }, "https://res.cloudinary.com/odriscolls/image/upload/q_auto,f_auto/v1584304563/river-barrow-header-large.jpg"));
+  },
 };
 </script>
