@@ -1,5 +1,7 @@
 [build]
+  command = "npm run generate"
   functions = "functions"
+  publish = ".output/public"
 
 [build.environment]
   # Nuxt 4 requires a modern Node runtime. Keep Netlify aligned with package.json.
