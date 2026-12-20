@@ -21,25 +21,22 @@
           {{ links[0].label }}
         </NuxtLink>
 
-        <div class="visit-menu" @focusout="closeVisitMenuOnBlur" @mouseleave="visitMenuIsOpen = false">
+        <div class="visit-menu" @focusout="closeVisitMenuOnBlur" @keydown.esc="closeVisitMenu">
           <button
-            id="visit-menu-button"
+            ref="visitMenuToggle"
             type="button"
             class="visit-menu-button whitespace-nowrap"
             :class="{ 'is-active': isVisitActive }"
-            aria-haspopup="true"
             :aria-expanded="visitMenuIsOpen ? 'true' : 'false'"
             aria-controls="visit-menu"
             @click="visitMenuIsOpen = !visitMenuIsOpen"
-            @mouseenter="visitMenuIsOpen = true"
-            @keydown.esc.prevent="visitMenuIsOpen = false"
           >
             Visit Graig
             <svg class="visit-menu-chevron" viewBox="0 0 12 8" aria-hidden="true"><path d="m1 1 5 5 5-5" /></svg>
           </button>
-          <div v-show="visitMenuIsOpen" id="visit-menu" class="visit-menu-panel" role="menu" aria-labelledby="visit-menu-button">
-            <NuxtLink to="/visit" role="menuitem" class="visit-menu-overview" @click="visitMenuIsOpen = false">Visit overview</NuxtLink>
-            <NuxtLink v-for="link in visitLinks" :key="link.to" :to="link.to" role="menuitem" :class="{ 'is-active': isActive(link) }" @click="visitMenuIsOpen = false">
+          <div v-show="visitMenuIsOpen" id="visit-menu" class="visit-menu-panel">
+            <NuxtLink to="/visit" class="visit-menu-overview" @click="visitMenuIsOpen = false">Visit overview</NuxtLink>
+            <NuxtLink v-for="link in visitLinks" :key="link.to" :to="link.to" :class="{ 'is-active': isActive(link) }" @click="visitMenuIsOpen = false">
               {{ link.label }}
             </NuxtLink>
           </div>
@@ -134,6 +131,13 @@ export default {
     closeMenu() {
       this.mobileMenuIsOpen = false;
       this.$nextTick(() => this.$refs.menuToggle.focus());
+    },
+    closeVisitMenu(event) {
+      if (!this.visitMenuIsOpen) return;
+
+      event.preventDefault();
+      this.visitMenuIsOpen = false;
+      this.$refs.visitMenuToggle.focus();
     },
     closeVisitMenuOnBlur(event) {
       if (!event.currentTarget.contains(event.relatedTarget)) this.visitMenuIsOpen = false;

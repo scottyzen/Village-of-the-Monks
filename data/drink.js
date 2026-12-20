@@ -1,7 +1,6 @@
 export default [
   {
     name: 'O’Driscoll’s Bar & Beer Garden',
-    url: 'https://odriscollsbar.netlify.app/',
     detail: 'Pub and beer garden on Mill Road in Tinnahinch.',
     contactLinks: [
       { label: 'Email', url: 'mailto:odriscolls@gmail.com' },
