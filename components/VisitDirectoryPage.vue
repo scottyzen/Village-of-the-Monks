@@ -6,32 +6,38 @@
     />
     <main class="container pb-16">
       <div class="mx-auto max-w-[1120px]">
-        <header class="mx-auto mb-10 mt-6 max-w-[680px] text-center">
+
+
+        <header class="mx-auto mb-10 mt-10 max-w-[680px] text-center">
           <p class="mb-2 font-secondary text-[0.9rem] text-brand-green">Visit Graig</p>
           <h1 class="artistic-title">{{ section.title }}</h1>
           <p class="mx-auto mt-5 max-w-[680px] text-[1.05rem] leading-[1.55] text-text-body">{{ section.summary }}</p>
         </header>
 
         <div v-if="section.id === 'stay'" class="mb-10">
-          <form role="search" class="flex flex-col gap-4 border-y border-border-subtle py-5 md:flex-row md:items-end md:justify-between" @submit.prevent>
+          <form role="search" class="flex flex-col gap-5 border-y border-border-subtle py-6 md:flex-row md:items-center md:justify-between" @submit.prevent>
             <div>
-              <span id="stay-filter-label" class="mb-2 block text-sm font-semibold text-brand-ink">Filter stays</span>
-              <div class="flex flex-wrap gap-2" role="group" aria-labelledby="stay-filter-label">
+              <span id="stay-filter-label" class="sr-only">Filter stays</span>
+              <div class="flex flex-wrap gap-3" role="group" aria-labelledby="stay-filter-label">
                 <button v-for="filter in stayFilters" :key="filter.value" type="button"
-                  class="min-h-11 rounded-[4px] border px-4 text-sm"
-                  :class="activeFilter === filter.value ? 'border-brand-green bg-surface-muted text-brand-green' : 'border-border-subtle bg-surface-white text-brand-ink hover:border-brand-green'"
+                  class="directory-filter-control"
+                  :class="activeFilter === filter.value ? 'directory-filter-control--active' : ''"
                   :aria-pressed="activeFilter === filter.value"
                   @click="activeFilter = filter.value">
                   {{ filter.label }}
                 </button>
               </div>
             </div>
-            <label class="block md:w-[22rem]">
-              <span class="mb-2 block text-sm font-semibold text-brand-ink">Search accommodation</span>
-              <input v-model="searchQuery" type="search" class="h-11 w-full rounded-[4px] border border-border-subtle bg-surface-white px-3 text-brand-ink outline-none focus:border-brand-green focus:ring-2 focus:ring-brand-green/25" placeholder="Name or description" />
+            <label class="relative block md:w-[22rem]">
+              <span class="sr-only">Search places to stay</span>
+              <svg class="pointer-events-none absolute left-4 top-1/2 size-5 -translate-y-1/2 text-text-muted" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2">
+                <circle cx="11" cy="11" r="6.5" />
+                <path d="m16 16 4 4" />
+              </svg>
+              <input v-model="searchQuery" type="search" class="directory-search-control" placeholder="Search places" />
             </label>
           </form>
-          <p class="mt-4 text-sm text-text-muted" role="status" aria-live="polite">{{ filteredEntries.length }} {{ filteredEntries.length === 1 ? 'place' : 'places' }} found</p>
+          <p class="mt-5 text-sm text-text-muted" role="status" aria-live="polite">{{ filteredEntries.length }} {{ filteredEntries.length === 1 ? 'place' : 'places' }} to stay</p>
         </div>
 
         <directory-grid v-if="filteredEntries.length" :entries="filteredEntries" :heading-level="2" />
@@ -60,7 +66,7 @@ export default {
       activeFilter: 'all',
       searchQuery: '',
       stayFilters: [
-        { value: 'all', label: 'All stays' },
+        { value: 'all', label: 'All' },
         { value: 'self-catering', label: 'Self-catering' },
         { value: 'guesthouse', label: 'Guesthouses & B&Bs' },
         { value: 'camping', label: 'Camping & motorhomes' },
@@ -87,3 +93,46 @@ export default {
   },
 };
 </script>
+
+<style scoped>
+.directory-filter-control,
+.directory-search-control {
+  background-color: var(--color-surface-white);
+  border: 2px solid var(--color-border-subtle);
+  border-radius: 0.35rem;
+  box-shadow: 0 1px 2px var(--color-shadow-ink);
+  color: var(--color-brand-ink);
+  font-family: "proxima_novaregular", "Helvetica Neue", Arial, sans-serif;
+  font-size: 1rem;
+  line-height: 1.35;
+  min-height: 2.75rem;
+}
+
+.directory-filter-control {
+  cursor: pointer;
+  padding: 0.55rem 0.9rem;
+}
+
+.directory-filter-control:hover:not(.directory-filter-control--active),
+.directory-search-control:hover:not(:focus) {
+  border-color: var(--color-text-muted);
+}
+
+.directory-filter-control--active {
+  background-color: var(--color-surface-muted);
+  border-color: var(--color-brand-green);
+  color: var(--color-brand-green);
+}
+
+.directory-filter-control:focus-visible,
+.directory-search-control:focus {
+  border-color: var(--color-brand-green);
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--color-brand-green) 25%, transparent);
+  outline: 0;
+}
+
+.directory-search-control {
+  padding: 0.55rem 0.8rem 0.55rem 2.9rem;
+  width: 100%;
+}
+</style>
