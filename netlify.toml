@@ -1,6 +1,10 @@
 [build]
   functions = "functions"
 
+[build.environment]
+  # Nuxt 4 requires a modern Node runtime. Keep Netlify aligned with package.json.
+  NODE_VERSION = "22.22.3"
+
 [[headers]]
   for = "*.js" # js files should be set this way
   [headers.values]
